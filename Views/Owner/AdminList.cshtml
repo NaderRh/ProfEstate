@@ -1,0 +1,70 @@
+﻿@model IEnumerable< OwnerToReturnDTO>
+@{
+    ViewData["Title"] = "إدارة الملاك"; Layout = "_Layout";
+}
+
+<div class="container py-4">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="Admin" asp-action="Index">الرئيسية</a></li>
+            <li class="breadcrumb-item active">الملاك</li>
+        </ol>
+    </nav>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold text-primary mb-0"><i class="fa-solid fa-user-tie me-2"></i> سجل الملاك</h3>
+        <a asp-action="Create" class="btn btn-primary shadow-sm px-4">
+            <i class="fa-solid fa-plus me-2"></i> إضافة مالك جديد
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="ps-4 py-3">الاسم الكامل</th>
+                            <th>معلومات الاتصال</th>
+                            <th>الرقم القومي</th>
+                            <th>الممتلكات</th>
+                            <th class="text-end pe-4">أدوات التحكم</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-4 fw-bold text-dark">@item.FullName</td>
+                                <td>
+                                    <div class="d-flex flex-column small">
+                                        <span><i class="fa-solid fa-phone text-muted me-2"></i> @item.PhoneNumber</span>
+                                        <span><i class="fa-solid fa-envelope text-muted me-2"></i> @item.Email</span>
+                                    </div>
+                                </td>
+                                <td><span class="font-monospace bg-light border px-2 py-1 rounded">@item.NationalId</span></td>
+                                <td><span class="badge bg-primary rounded-pill px-3">@item.PropertiesCount عقارات</span></td>
+                                <td class="text-end pe-4">
+                                    <div class="btn-group shadow-sm">
+                                        <a asp-controller="Properties" asp-action="Index" asp-route-ownerId="@item.Id" class="btn btn-sm btn-outline-secondary" title="عرض العقارات">
+                                            <i class="fa-solid fa-building"></i>
+                                        </a>
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning" title="تعديل البيانات">
+                                            <i class="fa-solid fa-pen"></i>
+                                        </a>
+                                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline" onsubmit="return confirm('تحذير: سيتم حذف المالك وحسابه نهائياً. هل أنت متأكد؟');">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" title="حذف">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

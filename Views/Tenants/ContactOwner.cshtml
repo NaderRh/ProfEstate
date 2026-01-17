@@ -1,0 +1,78 @@
+﻿@model  OwnerContractDTO
+@{
+    ViewData["Title"] = "تواصل مع المالك";
+    Layout = "_Layout";
+}
+
+<div class="container py-5 fade-in">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show shadow-sm mb-4">
+                    <i class="fa-solid fa-check-circle me-2"></i> @TempData["Success"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show shadow-sm mb-4">
+                    <i class="fa-solid fa-triangle-exclamation me-2"></i> @TempData["Error"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            <div class="card border-0 shadow-sm mb-4 rounded-4">
+                <div class="card-body p-4 text-center">
+                    <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex p-4 text-primary mb-3 shadow-sm">
+                        <i class="fa-solid fa-user-tie fa-3x"></i>
+                    </div>
+                    <h3 class="fw-bold text-dark mb-1">@Model.OwnerName</h3>
+                    <p class="text-muted mb-4">مالك العقار: <span class="fw-bold text-primary">@Model.PropertyName</span></p>
+
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="tel:@Model.PhoneNumber" class="btn btn-outline-dark rounded-pill px-4">
+                            <i class="fa-solid fa-phone me-2"></i> @Model.PhoneNumber
+                        </a>
+                        <a href="mailto:@Model.Email" class="btn btn-outline-dark rounded-pill px-4">
+                            <i class="fa-solid fa-envelope me-2"></i> البريد الإلكتروني
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow rounded-4 overflow-hidden">
+                <div class="card-header bg-white py-3 border-bottom px-4">
+                    <h5 class="mb-0 fw-bold text-dark">
+                        <i class="fa-regular fa-paper-plane me-2 text-info"></i> إرسال رسالة سريعة
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="SendMessageToOwner" method="post">
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-secondary">عنوان الرسالة</label>
+                            <input name="Subject" class="form-control form-control-lg" placeholder="مثال: استفسار بخصوص الصيانة..." required />
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-secondary">نص الرسالة</label>
+                            <textarea name="MessageBody" class="form-control" rows="5" placeholder="اكتب تفاصيل رسالتك هنا وسيتم إرسالها إلى بريد المالك مباشرة..." required></textarea>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-info text-white fw-bold btn-lg shadow-sm">
+                                إرسال الآن <i class="fa-solid fa-arrow-left ms-2"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <a asp-action="Index" class="text-muted text-decoration-none fw-bold"><i class="fa-solid fa-arrow-right me-1"></i> عودة للرئيسية</a>
+            </div>
+        </div>
+    </div>
+</div>

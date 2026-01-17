@@ -1,0 +1,121 @@
+﻿@model IEnumerable<PropertToReturnDTO>
+@{
+    // تحديد الصلاحية لتغيير شكل الصفحة
+    bool isOwner = User.IsInRole("Owner");
+    ViewData["Title"] = isOwner ? "عقاراتي" : "إدارة العقارات";
+}
+
+<div class="container-fluid fade-in p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold text-dark mb-0">
+                @if (isOwner)
+                {
+                    <i class="fa-solid fa-house-user me-2 text-primary"></i> <span>عقاراتي</span>
+                }
+                else
+                {
+                    <i class="fa-solid fa-city me-2 text-dark"></i> <span>قائمة العقارات</span>
+                }
+            </h3>
+            <p class="text-muted small">
+                @(isOwner ? "قائمة بالعقارات المملوكة لك والمسجلة في النظام" : "إدارة المباني والعمارات المسجلة للملاك")
+            </p>
+        </div>
+        
+        @if (!isOwner)
+        {
+            <a asp-action="Create" class="btn btn-primary px-4 rounded-pill shadow-sm">
+                <i class="fa-solid fa-plus me-2"></i> إضافة عقار
+            </a>
+        }
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-3 overflow-hidden">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light text-muted small text-uppercase">
+                        <tr>
+                            <th class="py-3 ps-4">اسم العقار</th>
+                            
+                            @if (!isOwner)
+                            {
+                                <th>المالك</th>
+                            }
+                            
+                            <th>العنوان / المدينة</th>
+                            <th class="text-center">عدد الوحدات</th>
+                            <th class="text-end pe-4">الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Any())
+                        {
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="ps-4">
+                                        <div class="d-flex align-items-center">
+                                            <div class="avatar bg-info bg-opacity-10 text-info rounded-circle p-2 me-3">
+                                                <i class="fa-solid fa-building"></i>
+                                            </div>
+                                            <div class="fw-bold text-dark">@item.Name</div>
+                                        </div>
+                                    </td>
+                                    
+                                    @if (!isOwner)
+                                    {
+                                        <td>
+                                            <a asp-controller="Owner" asp-action="Details" asp-route-id="@item.OwnerId" class="text-decoration-none fw-bold text-primary">
+                                                <i class="fa-solid fa-user-tie me-1 opacity-50"></i> @item.OwnerName
+                                            </a>
+                                        </td>
+                                    }
+
+                                    <td>
+                                        <div class="d-flex flex-column">
+                                            <span class="mb-1 fw-bold text-dark">@item.City</span>
+                                            <span class="text-muted small"><i class="fa-solid fa-location-dot me-1"></i> @item.Address</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge bg-secondary rounded-pill px-3">
+                                            @item.UnitsCount وحدة
+                                        </span>
+                                    </td>
+                                    <td class="text-end pe-4">
+                                        <div class="btn-group">
+                                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info" title="عرض الوحدات والتفاصيل">
+                                                <i class="fa-solid fa-eye"></i>
+                                            </a>
+
+                                            @if (!isOwner)
+                                            {
+                                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning" title="تعديل">
+                                                    <i class="fa-solid fa-pen"></i>
+                                                </a>
+                                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger" title="حذف">
+                                                    <i class="fa-solid fa-trash"></i>
+                                                </a>
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="@(isOwner ? 4 : 5)" class="text-center py-5">
+                                    <i class="fa-solid fa-city fa-3x text-muted mb-3 opacity-50"></i>
+                                    <h5 class="text-muted">لا توجد عقارات مسجلة</h5>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

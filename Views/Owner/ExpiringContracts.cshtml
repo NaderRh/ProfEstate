@@ -1,0 +1,66 @@
+﻿@model IEnumerable< LeaseContract>
+@{
+    ViewData["Title"] = "عقود تنتهي قريباً";
+    Layout = "_Layout";
+}
+
+<div class="container-fluid p-4 fade-in">
+    <div class="mb-4">
+        <h3 class="fw-bold text-warning">
+            <i class="fa-solid fa-triangle-exclamation me-2"></i> عقود تحتاج للانتباه
+        </h3>
+        <p class="text-muted">قائمة بعقود الإيجار التي ستنتهي خلال الـ 30 يوماً القادمة.</p>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="p-3">رقم العقد</th>
+                            <th>المستأجر</th>
+                            <th>العقار / الوحدة</th>
+                            <th>تاريخ الانتهاء</th>
+                            <th>الأيام المتبقية</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Any())
+                        {
+                            @foreach (var item in Model)
+                            {
+                                var daysRemaining = (item.EndDate - DateTime.Now).Days;
+                                <tr>
+                                    <td class="p-3 fw-bold">#@item.ContractNumber</td>
+                                    <td>@item.Tenant?.FullName</td>
+                                    <td>
+                                        <div class="d-flex flex-column">
+                                            <span class="fw-bold">@item.Unit?.Property?.Name</span>
+                                            <small class="text-muted">وحدة: @item.Unit?.UnitNumber</small>
+                                        </div>
+                                    </td>
+                                    <td class="fw-bold text-danger">@item.EndDate.ToString("yyyy-MM-dd")</td>
+                                    <td>
+                                        <span class="badge bg-warning text-dark rounded-pill">
+                                            باقي @daysRemaining يوم
+                                        </span>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center py-5 text-success">
+                                    <i class="fa-solid fa-circle-check fa-3x mb-3 opacity-50"></i>
+                                    <h5>لا توجد عقود تنتهي قريباً</h5>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

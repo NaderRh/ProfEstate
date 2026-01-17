@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ProEstate</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="~/css/main-style.css" />
+
+    <style>
+        /* تحسينات خاصة بالـ Auth Layout لضمان الامتداد الكامل */
+        body, html { height: 100%; margin: 0; font-family: 'Cairo', sans-serif; background-color: #fff; }
+        .auth-wrapper { min-height: 100vh; display: flex; width: 100%; overflow: hidden; }
+
+        /* منطقة الفورم (ديناميكية) */
+        .auth-content {
+            flex: 0 0 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 40px;
+            background: white;
+            position: relative;
+            z-index: 10;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.05);
+        }
+
+        /* منطقة الصورة (ثابتة) */
+        .auth-background {
+            flex: 1;
+            background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            padding: 50px;
+        }
+
+        /* طبقة التعتيم على الصورة */
+        .auth-background::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(67, 97, 238, 0.3));
+        }
+
+        .auth-caption { position: relative; z-index: 2; color: white; max-width: 600px; }
+
+        /* التجاوب مع الموبايل */
+        @@media (max-width: 991px) {
+            .auth-background { display: none; }
+            .auth-content { flex: 1; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-wrapper">
+        <div class="auth-content">
+            <div class="w-100 mx-auto" style="max-width: 400px;">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold text-primary mb-0"><i class="fa-solid fa-city"></i> ProEstate</h2>
+                    <small class="text-muted text-uppercase letter-spacing-2">نظام إدارة الأملاك</small>
+                </div>
+
+                @RenderBody()
+
+                <div class="text-center mt-5 text-muted small opacity-50">
+                    &copy; @DateTime.Now.Year ProEstate. جميع الحقوق محفوظة.
+                </div>
+            </div>
+        </div>
+
+        <div class="auth-background">
+            <div class="auth-caption">
+                <h1 class="display-5 fw-bold mb-3">الريادة في إدارة العقارات</h1>
+                <p class="lead opacity-75">منصة متكاملة لإدارة الملاك، المستأجرين، العقود، والتحصيل المالي بأحدث التقنيات.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

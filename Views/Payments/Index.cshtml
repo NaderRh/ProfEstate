@@ -1,0 +1,133 @@
+﻿@using DAL.Common.Enums
+@model IEnumerable<DAL.Presistence.Entities.PaymentTransaction>
+
+@{
+    ViewData["Title"] = "سجل المدفوعات";
+    Layout = "_Layout";
+}
+
+<div class="container-fluid fade-in py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold text-dark mb-0">
+                <i class="fa-solid fa-money-check-dollar text-success me-2"></i> سجل المدفوعات
+            </h3>
+            <p class="text-muted small mb-0">عرض كافة عمليات الدفع والتحصيل والخصومات</p>
+        </div>
+        <a asp-action="Index" class="btn btn-light border rounded-pill shadow-sm">
+            <i class="fa-solid fa-rotate me-1"></i> تحديث
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light text-secondary small text-uppercase">
+                        <tr>
+                            <th class="ps-4 py-3">التاريخ</th>
+                            <th>المستأجر</th>
+                            <th>الكاش المدفوع</th>
+                            <th>خصم / صيانة</th> <th>الإجمالي</th>      <th>الحالة</th>
+                            <th class="text-end pe-4">الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="ps-4">
+                                        <span class="fw-bold text-dark">@item.TransactionDate.ToString("yyyy-MM-dd")</span>
+                                        <div class="small text-muted">@item.TransactionDate.ToString("hh:mm tt")</div>
+                                    </td>
+                                    
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-light text-primary rounded-circle p-1 me-2 d-flex justify-content-center align-items-center" style="width:30px;height:30px;">
+                                                <i class="fa-solid fa-user small"></i>
+                                            </div>
+                                            <span class="fw-bold">@(item.Tenant?.FullName ?? "غير محدد")</span>
+                                        </div>
+                                    </td>
+                                    
+                                    <td>
+                                        <span class="fw-bold text-success">@item.AmountPaid.ToString("N0")</span> 
+                                        <small class="text-muted">ج.م</small>
+                                        <div class="small text-muted" style="font-size:0.75rem;">@item.PaymentMethod</div>
+                                    </td>
+
+                                    <td>
+                                        @if (item.DeductionAmount > 0)
+                                        {
+                                            <span class="text-danger fw-bold">@item.DeductionAmount.ToString("N0")</span>
+                                            <small class="text-muted">ج.م</small>
+                                            @if(!string.IsNullOrEmpty(item.Notes) && item.Notes.Contains("خصم"))
+                                            {
+                                                 <i class="fa-solid fa-circle-info text-muted ms-1" title="@item.Notes"></i>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">-</span>
+                                        }
+                                    </td>
+
+                                    <td class="fw-bold text-dark">
+                                        @((item.AmountPaid + (item.DeductionAmount )).ToString("N0")) <small class="text-muted fw-normal">ج.م</small>
+                                    </td>
+
+                                    <td>
+                                        @if (item.Status == PaymentStatus.Approved)
+                                        {
+                                            <span class="badge bg-success bg-opacity-10 text-success rounded-pill px-3 border border-success">مقبول</span>
+                                        }
+                                        else if (item.Status == PaymentStatus.Rejected)
+                                        {
+                                            <span class="badge bg-danger bg-opacity-10 text-danger rounded-pill px-3 border border-danger">مرفوض</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning bg-opacity-10 text-warning rounded-pill px-3 border border-warning">قيد المراجعة</span>
+                                        }
+                                    </td>
+
+                                    <td class="text-end pe-4">
+                                        <div class="d-flex justify-content-end gap-2">
+
+                                            <a asp-action="Details" asp-route-id="@item.Id"
+                                               class="btn btn-sm btn-outline-primary rounded-pill px-3 shadow-sm"
+                                               title="التفاصيل الكاملة">
+                                                <i class="fa-solid fa-eye"></i>
+                                            </a>
+
+                                            @if (User.IsInRole("Admin"))
+                                            {
+                                                <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline"
+                                                      onsubmit="return confirm('هل أنت متأكد من حذف هذه المعاملة؟ سيؤثر ذلك على رصيد القسط.');">
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-3 shadow-sm" title="حذف">
+                                                        <i class="fa-solid fa-trash-can"></i>
+                                                    </button>
+                                                </form>
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="7" class="text-center py-5 text-muted">
+                                    <i class="fa-solid fa-file-invoice-dollar fa-3x mb-3 opacity-25"></i>
+                                    <p>لا توجد معاملات مسجلة حتى الآن.</p>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table> 
+            </div>
+        </div>
+    </div>
+</div>

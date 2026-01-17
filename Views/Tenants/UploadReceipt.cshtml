@@ -1,0 +1,91 @@
+﻿@model UploadReceiptDTO
+@{
+    ViewData["Title"] = "رفع إيصال الدفع";
+    Layout = "_Layout";
+}
+
+<div class="container py-5 fade-in">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white py-3">
+                    <h5 class="fw-bold mb-0"><i class="fa-solid fa-upload me-2"></i> إثبات سداد الإيجار</h5>
+                </div>
+                <div class="card-body p-4">
+                    
+                    <div class="alert alert-info border-0 d-flex align-items-center mb-4">
+                        <i class="fa-solid fa-circle-info fa-2x me-3"></i>
+                        <div>
+                            <small class="d-block fw-bold">المبلغ المتبقي المستحق</small>
+                            <span class="fs-4 fw-bold">@Math.Abs(Model.Amount).ToString("N0") ج.م</span>
+                        </div>
+                    </div>
+
+                    <form asp-action="UploadReceipt" method="post" enctype="multipart/form-data">
+                        <input type="hidden" asp-for="ContractId" />
+                        <input type="hidden" asp-for="InstallmentId" />
+                        <input type="hidden" asp-for="Amount" value="@Model.Amount" />
+
+                        <div class="mb-3">
+                            <label asp-for="CashAmount" class="form-label fw-bold">المبلغ المدفوع</label>
+                            <div class="input-group">
+                                <input asp-for="CashAmount" class="form-control form-control-lg" value="@Model.Amount" />
+                                <span class="input-group-text">ج.م</span>
+                            </div>
+                            <span asp-validation-for="CashAmount" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="deductionToggle">
+                                <label class="form-check-label fw-bold" for="deductionToggle">هل قمت بصيانة تريد خصمها؟</label>
+                            </div>
+                        </div>
+
+                        <div id="deductionSection" class="p-3 bg-light rounded mb-3 border d-none">
+                            <div class="mb-3">
+                                <label asp-for="DeductionAmount" class="form-label small fw-bold text-danger">قيمة الخصم</label>
+                                <input asp-for="DeductionAmount" class="form-control" value="0" />
+                            </div>
+                            <div class="mb-0">
+                                <label asp-for="DeductionReason" class="form-label small fw-bold">سبب الخصم (التفاصيل)</label>
+                                <textarea asp-for="DeductionReason" class="form-control" rows="2" placeholder="مثال: تم إصلاح السباكة بتكلفة..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="PaymentMethod" class="form-label fw-bold">طريقة الدفع</label>
+                            <select asp-for="PaymentMethod" class="form-select" asp-items="Html.GetEnumSelectList<DAL.Common.Enums.PaymentMethod>()"></select>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="ReceiptFile" class="form-label fw-bold">صورة الإيصال</label>
+                            <input asp-for="ReceiptFile" type="file" class="form-control" accept="image/*,.pdf" required />
+                            <div class="form-text small">يرجى إرفاق صورة واضحة للإيصال.</div>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg fw-bold">
+                                <i class="fa-solid fa-paper-plane me-2"></i> إرسال للمراجعة
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.getElementById('deductionToggle').addEventListener('change', function() {
+            var section = document.getElementById('deductionSection');
+            if(this.checked) {
+                section.classList.remove('d-none');
+            } else {
+                section.classList.add('d-none');
+                document.getElementById('DeductionAmount').value = 0;
+            }
+        });
+    </script>
+}

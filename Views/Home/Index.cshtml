@@ -1,0 +1,105 @@
+﻿@model LandingStateVM
+@{
+    ViewData["Title"] = "الرئيسية";
+    Layout = "_PublicLayout"; // استخدام التخطيط الخالي من الشريط الجانبي
+}
+
+<style>
+    .hero-section {
+        background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80');
+        background-size: cover;
+        background-position: center;
+        height: 90vh;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .stat-card {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        transition: transform 0.3s;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+        }
+
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: #c5a059;
+    }
+
+    .btn-gold {
+        background-color: #c5a059;
+        color: white;
+        padding: 12px 30px;
+        border-radius: 50px;
+        font-weight: bold;
+        border: none;
+    }
+
+        .btn-gold:hover {
+            background-color: #a88645;
+            color: white;
+        }
+</style>
+
+<section class="hero-section">
+    <div class="container">
+        <h1 class="display-3 fw-bold mb-4 animateanimated animatefadeInDown">إدارة عقاراتك بلمسة زر</h1>
+        <p class="lead mb-5 fs-4">نظام ProEstate يربط بين الملاك والمستأجرين في منصة واحدة ذكية وآمنة.</p>
+        <div>
+            <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-gold btn-lg me-3 shadow">
+                <i class="fa-solid fa-user-plus"></i> انضم إلينا الآن
+            </a>
+            <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-outline-light btn-lg rounded-pill px-4">
+                تسجيل الدخول
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="stats" class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">أرقامنا تتحدث</h2>
+            <p class="text-muted">إحصائيات حقيقية من قاعدة بياناتنا المتنامية</p>
+        </div>
+        <div class="row g-4 text-center">
+            <div class="col-md-3 col-6">
+                <div class="stat-card">
+                    <i class="fa-solid fa-users fa-2x text-primary mb-3"></i>
+                    <div class="stat-number">@Model.TotalUsers</div>
+                    <div class="text-muted fw-bold">مستخدم مسجل</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-card">
+                    <i class="fa-solid fa-building fa-2x text-success mb-3"></i>
+                    <div class="stat-number">@Model.TotalUnits</div>
+                    <div class="text-muted fw-bold">وحدة عقارية</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-card">
+                    <i class="fa-solid fa-file-contract fa-2x text-warning mb-3"></i>
+                    <div class="stat-number">@Model.ActiveContracts</div>
+                    <div class="text-muted fw-bold">عقد ساري</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-card">
+                    <i class="fa-solid fa-map-location-dot fa-2x text-danger mb-3"></i>
+                    <div class="stat-number">@Model.CitiesCovered</div>
+                    <div class="text-muted fw-bold">مدينة نغطيها</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,96 @@
+﻿@model UnitFormViewModel
+@{
+    ViewData["Title"] = "إضافة وحدة جديدة";
+    Layout = "_Layout";
+    bool isPropertyPreSelected = Model.Data.PropertyId > 0;
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg rounded-4">
+                <div class="card-header bg-success text-white py-3 rounded-top-4 d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 fw-bold"><i class="fa-solid fa-plus-circle me-2"></i> إضافة وحدة جديدة</h5>
+                    @if (isPropertyPreSelected)
+                    {
+                        <a href="/Properties/Details/@Model.Data.PropertyId" class="btn btn-sm btn-white text-success bg-white fw-bold rounded-pill">
+                            <i class="fa-solid fa-arrow-left me-1"></i> عودة للعقار
+                        </a>
+                    }
+                </div>
+                <div class="card-body p-5">
+                    
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-4"></div>
+
+                        <div class="row g-4">
+                            <div class="col-12">
+                                <label asp-for="Data.PropertyId" class="form-label fw-bold">العقار</label>
+                                @if (isPropertyPreSelected)
+                                {
+                                    <select asp-for="Data.PropertyId" asp-items="Model.PropertiesList" class="form-select bg-light" disabled></select>
+                                    <input type="hidden" asp-for="Data.PropertyId" />
+                                }
+                                else
+                                {
+                                    <select asp-for="Data.PropertyId" asp-items="Model.PropertiesList" class="form-select">
+                                        <option value="">-- اختر العقار --</option>
+                                    </select>
+                                }
+                                <span asp-validation-for="Data.PropertyId" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Data.UnitNumber" class="form-label fw-bold">رقم الوحدة</label>
+                                <input asp-for="Data.UnitNumber" class="form-control" placeholder="101" />
+                                <span asp-validation-for="Data.UnitNumber" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Data.UnitType" class="form-label fw-bold">نوع الوحدة</label>
+                                <select asp-for="Data.UnitType" 
+                                        asp-items="Html.GetEnumSelectList<UnitType>()" 
+                                        class="form-select">
+                                </select>
+                                <span asp-validation-for="Data.UnitType" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label asp-for="Data.Floor" class="form-label fw-bold">الدور</label>
+                                <input asp-for="Data.Floor" type="number" class="form-control" />
+                                <span asp-validation-for="Data.Floor" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label asp-for="Data.Rooms" class="form-label fw-bold">عدد الغرف</label>
+                                <input asp-for="Data.Rooms" type="number" class="form-control" />
+                                <span asp-validation-for="Data.Rooms" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="Data.BasePrice" class="form-label fw-bold">السعر الافتراضي</label>
+                                <div class="input-group">
+                                    <input asp-for="Data.BasePrice" type="number" class="form-control" />
+                                    <span class="input-group-text bg-light">ج.م</span>
+                                </div>
+                                <span asp-validation-for="Data.BasePrice" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2 mt-5">
+                            @if (!isPropertyPreSelected)
+                            {
+                                <a asp-controller="Units" asp-action="Index" class="btn btn-light border px-4">إلغاء</a>
+                            }
+                            <button type="submit" class="btn btn-success px-5 fw-bold shadow-sm">حفظ الوحدة</button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<partial name="_ValidationScriptsPartial" />
+ }

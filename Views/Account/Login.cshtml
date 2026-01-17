@@ -1,0 +1,57 @@
+﻿@model LoginDto
+@{
+    ViewData["Title"] = "تسجيل الدخول";
+    Layout = "~/Views/Shared/_AuthLayout.cshtml"; // ✅ الربط باللايوت الجديد
+}
+
+<div class="mb-4 text-center">
+    <h3 class="fw-bold">مرحباً بعودتك 👋</h3>
+    <p class="text-muted">أدخل بياناتك للمتابعة إلى لوحة التحكم</p>
+</div>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger small p-2 mb-4 rounded-3 border-0 bg-danger bg-opacity-10 text-danger">
+        <div asp-validation-summary="All" class="m-0 list-unstyled"></div>
+    </div>
+}
+
+<form asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]">
+    <div class="form-floating mb-3">
+        <input asp-for="Email" class="form-control" placeholder="name@example.com" />
+        <label asp-for="Email">البريد الإلكتروني</label>
+        <span asp-validation-for="Email" class="text-danger small"></span>
+    </div>
+
+    <div class="form-floating mb-3">
+        <input asp-for="Password" type="password" class="form-control" placeholder="Password" />
+        <label asp-for="Password">كلمة المرور</label>
+        <span asp-validation-for="Password" class="text-danger small"></span>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="form-check">
+            <input asp-for="RememberMe" class="form-check-input" />
+            <label class="form-check-label small" asp-for="RememberMe">تذكرني</label>
+        </div>
+        <a asp-action="ForgotPassword" class="text-decoration-none small text-primary fw-bold">نسيت كلمة السر؟</a>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100 py-3 fw-bold rounded-3 shadow-sm">
+        تسجيل الدخول <i class="fa-solid fa-arrow-left ms-2"></i>
+    </button>
+
+    @if (ViewBag.ShowResend == true)
+    {
+        <div class="text-center mt-3">
+            <form asp-action="ResendConfirmationEmail" method="post" class="d-inline">
+                <input type="hidden" name="email" value="@ViewBag.Email" />
+                <button class="btn btn-link btn-sm text-warning p-0">لم يصلك التفعيل؟ إعادة الإرسال</button>
+            </form>
+        </div>
+    }
+</form>
+
+<div class="text-center mt-4">
+    <p class="small text-muted mb-0">ليس لديك حساب؟ <a asp-action="Register" class="text-primary fw-bold text-decoration-none">إنشاء حساب جديد</a></p>
+</div>

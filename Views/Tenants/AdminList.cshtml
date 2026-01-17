@@ -1,0 +1,76 @@
+﻿@model IEnumerable< TenantToReturnDTO>
+@{
+    ViewData["Title"] = "إدارة المستأجرين"; Layout = "_Layout";
+}
+
+<div class="container py-4">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="Admin" asp-action="Index">الرئيسية</a></li>
+            <li class="breadcrumb-item active">المستأجرين</li>
+        </ol>
+    </nav>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold text-info mb-0"><i class="fa-solid fa-users me-2"></i> سجل المستأجرين</h3>
+        <a asp-action="Create" class="btn btn-info text-white shadow-sm px-4">
+            <i class="fa-solid fa-user-plus me-2"></i> تسجيل مستأجر جديد
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="ps-4 py-3">الاسم</th>
+                            <th>الرقم القومي</th>
+                            <th>الهاتف</th>
+                            <th>الوظيفة</th>
+                            <th>الحالة السكنية</th>
+                            <th class="text-end pe-4">أدوات التحكم</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-4 fw-bold">@item.FullName</td>
+                                <td>@item.NationalId</td>
+                                <td>@item.PhoneNumber</td>
+                                <td><span class="text-muted">@item.JobTitle</span></td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(item.CurrentUnit))
+                                    {
+                                        <span class="badge bg-success bg-opacity-75"><i class="fa-solid fa-home me-1"></i> @item.CurrentUnit</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary bg-opacity-50 text-dark">غير ساكن</span>
+                                    }
+                                </td>
+                                <td class="text-end pe-4">
+                                    <div class="btn-group shadow-sm">
+                                        <a asp-controller="Contracts" asp-action="Index" asp-route-tenantId="@item.Id" class="btn btn-sm btn-outline-dark" title="سجل العقود">
+                                            <i class="fa-solid fa-file-contract"></i>
+                                        </a>
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning" title="تعديل">
+                                            <i class="fa-solid fa-pen"></i>
+                                        </a>
+                                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline" onsubmit="return confirm('سيتم حذف المستأجر. هل أنت متأكد؟');">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" title="حذف">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

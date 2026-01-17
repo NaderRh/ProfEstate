@@ -1,0 +1,95 @@
+﻿@model BLL.DTOs.Property.PropertToReturnDTO
+@{
+    ViewData["Title"] = Model.Name;
+    Layout = "_Layout";
+   
+    bool canEdit = User.IsInRole("Admin");
+}
+
+<div class="container-fluid fade-in p-4">
+
+    <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden position-relative">
+        <div class="position-absolute top-0 start-0 w-100 h-100 bg-primary bg-gradient opacity-10"></div>
+        
+        <div class="card-body p-4 position-relative z-1">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+                
+                <div class="d-flex align-items-center">
+                    <div class="bg-white text-primary rounded-4 p-3 shadow-sm me-3 border border-primary border-opacity-10">
+                        <i class="fa-solid fa-city fa-2x"></i>
+                    </div>
+                    <div>
+                        <h6 class="text-muted text-uppercase small mb-1">تفاصيل العقار</h6>
+                        <h2 class="fw-bold mb-0 text-dark">@Model.Name</h2>
+                        <div class="text-muted mt-1">
+                            <i class="fa-solid fa-location-dot me-1 text-danger"></i> @Model.City - @Model.Address
+                        </div>
+                    </div>
+                </div>
+
+                @if (canEdit)
+                {
+                    <div class="d-flex gap-2">
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning shadow-sm fw-bold">
+                            <i class="fa-solid fa-pen-to-square me-1"></i> تعديل البيانات
+                        </a>
+                        <a asp-controller="Units" asp-action="Create" asp-route-propertyId="@Model.Id" class="btn btn-success shadow-sm fw-bold">
+                            <i class="fa-solid fa-plus me-1"></i> إضافة وحدة جديدة
+                        </a>
+                    </div>
+                }
+            </div>
+
+            <hr class="border-secondary opacity-10 my-4">
+
+            <div class="row g-3 text-center">
+                <div class="col-6 col-md-3">
+                    <div class="p-3 bg-white rounded-3 shadow-sm h-100 border-bottom border-4 border-info">
+                        <small class="text-muted d-block mb-1">المالك</small>
+                        <span class="fw-bold text-dark">@Model.OwnerName</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="p-3 bg-white rounded-3 shadow-sm h-100 border-bottom border-4 border-primary">
+                        <small class="text-muted d-block mb-1">عدد الوحدات</small>
+                        <span class="fw-bold fs-5">@Model.UnitsCount</span>
+                    </div>
+                </div>
+                </div>
+        </div>
+    </div>
+
+    <div class="d-flex align-items-center mb-3 mt-5">
+        <h4 class="fw-bold text-dark mb-0">
+            <i class="fa-solid fa-door-open me-2 text-primary"></i> الوحدات السكنية / التجارية
+        </h4>
+        <div class="ms-auto">
+            <select class="form-select form-select-sm shadow-sm border-0" style="width: 150px;">
+                <option value="all">كل الوحدات</option>
+                <option value="vacant">الشاغرة فقط</option>
+            </select>
+        </div>
+    </div>
+
+    <div id="unitsContainer" style="min-height: 200px;">
+        <div class="text-center py-5">
+            <div class="spinner-border text-primary" role="status"></div>
+            <p class="mt-2 text-muted small fw-bold">جاري تحميل الوحدات...</p>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // تحميل الوحدات داخل الصفحة دون ريفريش
+            // نستخدم #mainContent لجلب الجزء الخاص بالوحدات فقط من صفحة Index
+            $("#unitsContainer").load("/Units/Index?propertyId=@Model.Id #mainContent", function(response, status, xhr) {
+                if (status == "error") {
+                    $("#unitsContainer").html('<div class="alert alert-danger">حدث خطأ أثناء تحميل الوحدات.</div>');
+                }
+            });
+        });
+    </script>
+}

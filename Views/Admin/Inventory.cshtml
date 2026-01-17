@@ -1,0 +1,104 @@
+﻿@model UnitSearchViewModel
+@{
+    ViewData["Title"] = "سجل الوحدات";
+    Layout = "_Layout";
+}
+
+<div class="container-fluid p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">سجل الوحدات والمخزون</h2>
+        <div id="loadingSpinner" class="spinner-border text-primary d-none" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4 border-0">
+        <div class="card-body p-4">
+            <form id="searchForm" asp-action="Inventory" method="get">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <label class="form-label text-muted small fw-bold">المدينة / المنطقة</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light"><i class="fa-solid fa-location-dot"></i></span>
+                            <input asp-for="City" class="form-control search-input" placeholder="اكتب للبحث..." autocomplete="off">
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label text-muted small fw-bold">السعر (من)</label>
+                        <input asp-for="MinPrice" class="form-control search-input" type="number" placeholder="0">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label text-muted small fw-bold">السعر (إلى)</label>
+                        <input asp-for="MaxPrice" class="form-control search-input" type="number" placeholder="Max">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label text-muted small fw-bold">الغرف</label>
+                        <input asp-for="Rooms" class="form-control search-input" type="number">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label text-muted small fw-bold">الحالة</label>
+                        <select asp-for="Status" class="form-select search-input">
+                            <option value="">الكل</option>
+                            <option value="Vacant">شاغرة (للإيجار)</option>
+                            <option value="Occupied">مؤجرة</option>
+                        </select>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="resultsContainer">
+        <partial name="_UnitInventoryTable" model="Model" />
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // دالة Debounce لتأخير الإرسال قليلاً أثناء الكتابة (تحسين الأداء)
+        function debounce(func, wait) {
+            let timeout;
+            return function(...args) {
+                const context = this;
+                clearTimeout(timeout);
+                timeout = setTimeout(() => func.apply(context, args), wait);
+            };
+        }
+
+        // دالة البحث AJAX
+        const performSearch = () => {
+            const form = document.getElementById('searchForm');
+            const formData = new FormData(form);
+            const params = new URLSearchParams(formData).toString();
+            
+            const spinner = document.getElementById('loadingSpinner');
+            spinner.classList.remove('d-none'); // إظهار التحميل
+
+            fetch(`${form.action}?${params}`, {
+                method: 'GET',
+                headers: { 'X-Requested-With': 'XMLHttpRequest' } // مهم جداً للكنترولر
+            })
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('resultsContainer').innerHTML = html;
+                spinner.classList.add('d-none'); // إخفاء التحميل
+            })
+            .catch(err => {
+                console.error('Error:', err);
+                spinner.classList.add('d-none');
+            });
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const inputs = document.querySelectorAll('.search-input');
+            const debouncedSearch = debounce(performSearch, 500); // انتظار 500ms بعد التوقف عن الكتابة
+
+            inputs.forEach(input => {
+                // للكتابة
+                input.addEventListener('keyup', debouncedSearch);
+                // للقوائم المنسدلة والأرقام
+                input.addEventListener('change', performSearch);
+            });
+        });
+    </script>
+}

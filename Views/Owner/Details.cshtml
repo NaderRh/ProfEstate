@@ -1,0 +1,72 @@
+﻿@model  OwnerToReturnDTO
+@{
+    ViewData["Title"] = "ملف المالك";
+}
+
+<div class="container-fluid fade-in">
+    <div class="row justify-content-center">
+        <div class="col-xl-8 col-lg-10">
+
+            <div class="card border-0 shadow-sm rounded-3 mb-4 overflow-hidden">
+                <div class="card-body p-0">
+                    <div class="bg-primary bg-gradient p-5 text-center text-white">
+                        <div class="avatar-lg bg-white text-primary rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center shadow" style="width: 80px; height: 80px; font-size: 2rem;">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <h3 class="fw-bold mb-1">@Model.FullName</h3>
+                        <p class="opacity-75 mb-0">ID: @Model.NationalId</p>
+                    </div>
+
+                    <div class="p-4 row text-center">
+                        <div class="col-4 border-end">
+                            <h5 class="fw-bold mb-0">@Model.PropertiesCount</h5>
+                            <small class="text-muted">عقارات مملوكة</small>
+                        </div>
+                        <div class="col-4 border-end">
+                            <h5 class="fw-bold mb-0 text-success">%@Model.CommissionPercentage</h5>
+                            <small class="text-muted">نسبة العمولة</small>
+                        </div>
+                        <div class="col-4">
+                            <h5 class="fw-bold mb-0">@Model.CreatedAt.ToString("yyyy")</h5>
+                            <small class="text-muted">عضو منذ</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm rounded-3 mb-4">
+                <div class="card-header bg-white py-3">
+                    <h6 class="m-0 fw-bold text-primary"><i class="fa-solid fa-address-book me-2"></i> معلومات الاتصال</h6>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center p-3 border rounded bg-light">
+                                <i class="fa-solid fa-phone fa-2x text-secondary me-3"></i>
+                                <div>
+                                    <small class="text-muted d-block">رقم الهاتف</small>
+                                    <span class="fw-bold text-dark">@Model.PhoneNumber</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center p-3 border rounded bg-light">
+                                <i class="fa-solid fa-envelope fa-2x text-secondary me-3"></i>
+                                <div>
+                                    <small class="text-muted d-block">البريد الإلكتروني</small>
+                                    <span class="fw-bold text-dark">@(Model.Email ?? "غير متوفر")</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-end">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning px-4"><i class="fa-solid fa-pen me-2"></i> تعديل البيانات</a>
+                <a asp-action="Index" class="btn btn-secondary px-4">عودة</a>
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,45 @@
+﻿@model  MaintenanceRequestDTO
+@{
+    ViewData["Title"] = "طلب صيانة جديد";
+    Layout = "_Layout";
+}
+
+<div class="container py-5 d-flex justify-content-center">
+    <div class="card shadow-sm border-0 w-100" style="max-width: 650px;">
+        <div class="card-header bg-warning bg-opacity-10 border-0 pt-4 px-4 text-center">
+            <div class="icon-circle bg-warning text-white mx-auto mb-3 shadow-sm" style="width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                <i class="fa-solid fa-hammer fa-2x"></i>
+            </div>
+            <h4 class="fw-bold text-dark">طلب صيانة جديد</h4>
+        </div>
+
+        <div class="card-body p-4">
+            <form asp-action="CreateMaintenance" enctype="multipart/form-data" method="post">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">عنوان المشكلة</label>
+                    <input asp-for="Title" class="form-control" placeholder="مثال: تسريب مياه تحت الحوض" />
+                    <span asp-validation-for="Title" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">الوصف التفصيلي</label>
+                    <textarea asp-for="Description" class="form-control" rows="5" placeholder="اشرح المشكلة بالتفصيل لمساعدة الفني..."></textarea>
+                    <span asp-validation-for="Description" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold">صورة توضيحية (اختياري)</label>
+                    <input asp-for="ProblemImage" class="form-control" type="file" accept="image/*" />
+                    <div class="form-text">الصورة تساعد في تشخيص المشكلة بشكل أسرع.</div>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-warning fw-bold text-dark">
+                        <i class="fa-solid fa-check-circle me-2"></i> تقديم الطلب
+                    </button>
+                    <a asp-action="Index" class="btn btn-light text-muted">إلغاء</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

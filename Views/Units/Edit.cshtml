@@ -1,0 +1,80 @@
+﻿@model UnitFormViewModel
+@{
+    ViewData["Title"] = "تعديل الوحدة";
+    Layout = "_Layout";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg rounded-4">
+                <div class="card-header bg-warning text-dark py-3 rounded-top-4">
+                    <h5 class="mb-0 fw-bold"><i class="fa-solid fa-pen-to-square me-2"></i> تعديل بيانات الوحدة</h5>
+                </div>
+                <div class="card-body p-5">
+                    
+                    <form asp-action="Edit">
+                        <input type="hidden" name="id" value="@ViewBag.UnitId" />
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-4"></div>
+
+                        <div class="row g-4">
+                            <div class="col-12">
+                                <label asp-for="Data.PropertyId" class="form-label fw-bold">العقار</label>
+                                <select asp-for="Data.PropertyId" asp-items="Model.PropertiesList" class="form-select bg-light" disabled></select>
+                                <input type="hidden" asp-for="Data.PropertyId" />
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Data.UnitNumber" class="form-label fw-bold">رقم الوحدة</label>
+                                <input asp-for="Data.UnitNumber" class="form-control" />
+                                <span asp-validation-for="Data.UnitNumber" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Data.UnitType" class="form-label fw-bold">نوع الوحدة</label>
+                                <select asp-for="Data.UnitType" 
+                                        asp-items="Html.GetEnumSelectList<UnitType>()" 
+                                        class="form-select">
+                                </select>
+                                <span asp-validation-for="Data.UnitType" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label asp-for="Data.Floor" class="form-label fw-bold">الدور</label>
+                                <input asp-for="Data.Floor" type="number" class="form-control" />
+                            </div>
+
+                            <div class="col-md-4">
+                                <label asp-for="Data.Rooms" class="form-label fw-bold">عدد الغرف</label>
+                                <input asp-for="Data.Rooms" type="number" class="form-control" />
+                            </div>
+
+                            <div class="col-md-4">
+                                <label asp-for="Data.BasePrice" class="form-label fw-bold">السعر</label>
+                                <div class="input-group">
+                                    <input asp-for="Data.BasePrice" type="number" class="form-control" />
+                                    <span class="input-group-text bg-light">ج.م</span>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-12">
+                                <label asp-for="Data.Status" class="form-label fw-bold">حالة الوحدة</label>
+                                <select asp-for="Data.Status" asp-items="Html.GetEnumSelectList<UnitStatus>()" class="form-select"></select>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2 mt-5">
+                            <a href="/Properties/Details/@Model.Data.PropertyId" class="btn btn-light border px-4">إلغاء</a>
+                            <button type="submit" class="btn btn-warning px-5 fw-bold shadow-sm">حفظ التعديلات</button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<partial name="_ValidationScriptsPartial" />
+ }

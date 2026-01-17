@@ -1,0 +1,57 @@
+﻿
+@model  PaymentTransaction
+
+@{
+    ViewData["Title"] = "تحصيل دفعة جديدة";
+}
+
+<div class="container fade-in py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-0 rounded-3">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <h4 class="fw-bold text-success">
+                        <i class="fa-solid fa-hand-holding-dollar me-2"></i> تحصيل نقدي / يدوي
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Create" method="post">
+                        <input type="hidden" asp-for="RentInstallmentId" />
+                        <input type="hidden" asp-for="TenantId" /> <div class="mb-3">
+                            <label class="form-label fw-bold">المبلغ المدفوع</label>
+                            <input asp-for="AmountPaid" class="form-control form-control-lg text-center fw-bold text-success" />
+                            <span asp-validation-for="AmountPaid" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">تاريخ الدفع</label>
+                            <input asp-for="TransactionDate" class="form-control" type="date" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">طريقة الدفع</label>
+                            <select asp-for="PaymentMethod" class="form-select" asp-items="Html.GetEnumSelectList<PaymentMethod>()"></select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">رقم المرجع (اختياري)</label>
+                            <input asp-for="ReferenceNumber" class="form-control" placeholder="رقم الشيك / رقم الحوالة" />
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">ملاحظات</label>
+                            <textarea asp-for="Notes" class="form-control" rows="2"></textarea>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success py-2 fw-bold">
+                                <i class="fa-solid fa-check me-2"></i> تأكيد التحصيل
+                            </button>
+                            <a asp-controller="RentInstallments" asp-action="Index" class="btn btn-light">إلغاء</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

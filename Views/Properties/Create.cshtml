@@ -1,0 +1,146 @@
+﻿
+@model PropertyFormViewModel
+@{
+    ViewData["Title"] = "تسجيل عقار جديد";
+    Layout = "_Layout";
+}
+
+<form asp-action="Create" id="propertyForm">
+    <div class="row g-4">
+        
+        <div class="col-lg-12">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-header bg-primary text-white py-3 fw-bold">
+                    <i class="fa-solid fa-building me-2"></i> بيانات العقار الأساسية
+                </div>
+                <div class="card-body p-4">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="Data.Name" class="form-label fw-bold">اسم العقار</label>
+                            <input asp-for="Data.Name" class="form-control" placeholder="مثال: برج النور" />
+                            <span asp-validation-for="Data.Name" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Data.OwnerId" class="form-label fw-bold">المالك</label>
+                            <select asp-for="Data.OwnerId" asp-items="Model.OwnerList" class="form-select">
+                                <option value="">-- اختر المالك --</option>
+                            </select>
+                            <span asp-validation-for="Data.OwnerId" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Data.City" class="form-label fw-bold">المدينة</label>
+                            <input asp-for="Data.City" class="form-control" />
+                            <span asp-validation-for="Data.City" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-8">
+                            <label asp-for="Data.Address" class="form-label fw-bold">العنوان</label>
+                            <input asp-for="Data.Address" class="form-control" />
+                            <span asp-validation-for="Data.Address" class="text-danger small"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-12">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-header bg-light py-3 d-flex justify-content-between align-items-center">
+                    <span class="fw-bold text-dark"><i class="fa-solid fa-door-open me-2"></i> وحدات العقار (اختياري)</span>
+                    <button type="button" class="btn btn-sm btn-success rounded-pill px-3" onclick="addUnitRow()">
+                        <i class="fa-solid fa-plus me-1"></i> إضافة وحدة
+                    </button>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0 text-center" id="unitsTable">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th width="5%">#</th>
+                                    <th width="20%">رقم الوحدة</th>
+                                    <th width="15%">النوع</th> <th width="15%">الدور</th>
+                                    <th width="15%">الغرف</th>
+                                    <th width="20%">الإيجار المتوقع</th>
+                                    <th width="10%">حذف</th>
+                                </tr>
+                            </thead>
+                            <tbody id="unitsBody">
+                                </tbody>
+                        </table>
+                    </div>
+                    
+                    <div id="emptyMsg" class="text-center py-5 text-muted">
+                        <i class="fa-solid fa-layer-group fa-2x mb-3 opacity-25"></i>
+                        <p class="mb-0">لم يتم إضافة وحدات بعد. اضغط "إضافة وحدة" للبدء.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 text-end mt-4">
+            <a asp-action="Index" class="btn btn-light border px-4">إلغاء</a>
+            <button type="submit" class="btn btn-primary px-5 fw-bold">حفظ العقار والوحدات</button>
+        </div>
+
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        let unitIndex = 0;
+
+        function addUnitRow() {
+            document.getElementById('emptyMsg').style.display = 'none';
+            const tbody = document.getElementById('unitsBody');
+            const row = document.createElement('tr');
+
+            // ✅ القيم هنا (0, 1, 2...) يجب أن تطابق ترتيب الـ Enum لديك
+            row.innerHTML =`
+                <td>${unitIndex + 1}</td>
+                <td>
+                    <input name="Data.Units[${unitIndex}].UnitNumber" class="form-control form-control-sm" placeholder="مثال: 101" required />
+                </td>
+                <td>
+                    <select name="Data.Units[${unitIndex}].UnitType" class="form-select form-select-sm">
+                        <option value="0">شقة سكنية</option>
+                        <option value="1">محل تجاري</option>
+                        <option value="2">مكتب إداري</option>
+                        <option value="3">مخزن</option>
+                        <option value="4">عيادة</option>
+                    </select>
+                </td>
+                <td>
+                    <input name="Data.Units[${unitIndex}].Floor" type="number" class="form-control form-control-sm" value="1" />
+                </td>
+                <td>
+                    <input name="Data.Units[${unitIndex}].Rooms" type="number" class="form-control form-control-sm" value="2" />
+                </td>
+                <td>
+                    <div class="input-group input-group-sm">
+                        <input name="Data.Units[${unitIndex}].Price" type="number" class="form-control" placeholder="0.00" required />
+                        <span class="input-group-text">ج.م</span>
+                    </div>
+                </td>
+                <td>
+                    <button type="button" class="btn btn-sm btn-outline-danger border-0" onclick="removeRow(this)">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                </td>
+            `;
+
+            tbody.appendChild(row);
+            unitIndex++;
+        }
+
+        function removeRow(btn) {
+            const row = btn.closest('tr');
+            row.remove();
+
+            const tbody = document.getElementById('unitsBody');
+            if (tbody.children.length === 0) {
+                document.getElementById('emptyMsg').style.display = 'block';
+            }
+        }
+    </script>
+}

@@ -1,0 +1,34 @@
+﻿@model  TenantToReturnDTO
+@{
+    ViewData["Title"] = "حذف المستأجر";
+    Layout = "_Layout";
+}
+
+<div class="container-fluid fade-in mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-lg rounded-3 text-center">
+                <div class="card-header bg-danger text-white py-3">
+                    <h5 class="mb-0 fw-bold">حذف المستأجر</h5>
+                </div>
+                <div class="card-body p-5">
+                    <div class="mb-4">
+                        <i class="fa-solid fa-user-xmark fa-4x text-danger opacity-50"></i>
+                    </div>
+                    <h3 class="fw-bold text-dark mb-2">@Model.FullName</h3>
+                    <p class="text-muted mb-4">الرقم القومي: @Model.NationalId</p>
+
+                    <p class="text-danger fw-bold">هل أنت متأكد؟ لا يمكن استعادة البيانات.</p>
+
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="d-flex justify-content-center gap-3 mt-4">
+                            <button type="submit" class="btn btn-danger btn-lg px-5">تأكيد الحذف</button>
+                            <a asp-action="Index" class="btn btn-light btn-lg px-5 border">إلغاء</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

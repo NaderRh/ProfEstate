@@ -1,0 +1,36 @@
+﻿@model PropertToReturnDTO
+@{
+    ViewData["Title"] = "حذف العقار";
+    Layout = "_Layout";
+}
+
+<div class="container-fluid fade-in mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-lg rounded-3 text-center">
+                <div class="card-header bg-danger text-white py-3">
+                    <h5 class="mb-0 fw-bold"><i class="fa-solid fa-triangle-exclamation me-2"></i> حذف نهائي</h5>
+                </div>
+                <div class="card-body p-5">
+                    <div class="mb-4">
+                        <i class="fa-solid fa-building-circle-xmark fa-4x text-danger opacity-50"></i>
+                    </div>
+                    <h3 class="fw-bold text-dark mb-3">حذف عقار "@Model.Name"</h3>
+
+                    <div class="alert alert-warning text-start d-inline-block">
+                        <i class="fa-solid fa-circle-exclamation me-2"></i>
+                        <strong>تنبيه:</strong> سيتم حذف جميع الوحدات (@Model.UnitsCount وحدة) التابعة لهذا العقار، وأي سجلات مرتبطة بها.
+                    </div>
+
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="d-flex justify-content-center gap-3 mt-4">
+                            <button type="submit" class="btn btn-danger btn-lg px-5">تأكيد الحذف</button>
+                            <a asp-action="Index" class="btn btn-light btn-lg px-5 border">إلغاء</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

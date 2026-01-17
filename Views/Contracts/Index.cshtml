@@ -1,0 +1,126 @@
+﻿@model IEnumerable<BLL.DTOs.LeaseContractDTO.LeaseContractToReturnDTO>
+@{
+    ViewData["Title"] = "سجل العقود";
+    Layout = "_Layout";
+}
+
+<div class="container-fluid fade-in py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold text-dark mb-0"><i class="fa-solid fa-file-contract text-primary me-2"></i> سجل العقود</h3>
+            <p class="text-muted small mb-0">إدارة العقود السارية والأرشيف</p>
+        </div>
+        <a asp-action="Create" class="btn btn-primary px-4 rounded-pill shadow-sm fw-bold">
+            <i class="fa-solid fa-plus me-2"></i> إنشاء عقد جديد
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light text-secondary small text-uppercase">
+                        <tr>
+                            <th class="ps-4 py-3">رقم العقد</th>
+                            <th>الوحدة / العقار</th>
+                            <th>المستأجر</th>
+                            <th>تاريخ الانتهاء</th>
+                            <th>القيمة الإجمالية</th>
+                            <th class="text-center">الحالة</th>
+                            <th class="text-end pe-4">الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Any())
+                        {
+                            @foreach (var item in Model)
+                            {
+                                // حساب الأيام المتبقية للتنبيه
+                                var daysLeft = (item.EndDate - DateTime.Now).Days;
+                                bool isExpiringSoon = item.IsActive && daysLeft > 0 && daysLeft <= 30;
+
+                                <tr>
+                                    <td class="ps-4">
+                                        <span class="font-monospace fw-bold text-primary">@item.ContractNumber</span>
+                                    </td>
+                                    
+                                    <td>
+                                        <div class="d-flex flex-column">
+                                            <span class="fw-bold text-dark">@item.UnitNumber</span>
+                                            <small class="text-muted">@item.PropertyName</small>
+                                        </div>
+                                    </td>
+                                    
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-light text-dark rounded-circle p-1 me-2 d-flex justify-content-center align-items-center" style="width:30px;height:30px;">
+                                                <i class="fa-solid fa-user small"></i>
+                                            </div>
+                                            <span class="fw-bold">@item.TenantName</span>
+                                        </div>
+                                    </td>
+                                    
+                                    <td>
+                                        <span class="@(isExpiringSoon ? "text-danger fw-bold" : "")">
+                                            @item.EndDate.ToString("yyyy-MM-dd")
+                                        </span>
+                                        @if (isExpiringSoon)
+                                        {
+                                            <i class="fa-solid fa-circle-exclamation text-danger ms-1" title="ينتهي قريباً"></i>
+                                        }
+                                    </td>
+                                    <td>
+                                        <span class="fw-bold text-success">@item.TotalContractAmount.ToString("N0")</span> <small class="text-muted">ج.م</small>
+                                    </td>
+
+                                    <td class="text-center">
+                                        @if (item.IsActive)
+                                        {
+                                            <span class="badge bg-success bg-opacity-10 text-success rounded-pill px-3 border border-success">ساري</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary bg-opacity-10 text-secondary rounded-pill px-3 border">منتهي</span>
+                                        }
+                                    </td>
+
+                                    <td class="text-end pe-4">
+                                        <div class="dropdown">
+                                            <button class="btn btn-light btn-sm rounded-circle shadow-sm" type="button" data-bs-toggle="dropdown">
+                                                <i class="fa-solid fa-ellipsis-vertical text-muted"></i>
+                                            </button>
+                                            <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg">
+                                                <li>
+                                                    <a class="dropdown-item py-2" asp-action="Details" asp-route-id="@item.Id">
+                                                        <i class="fa-solid fa-eye text-info me-2"></i> التفاصيل والمالية
+                                                    </a>
+                                                </li>
+                                                @if (item.IsActive && User.IsInRole("Admin"))
+                                                {
+                                                    <li>
+                                                        <a class="dropdown-item py-2" asp-action="Edit" asp-route-id="@item.Id">
+                                                            <i class="fa-solid fa-pen-to-square text-warning me-2"></i> تعديل
+                                                        </a>
+                                                    </li>
+                                                }
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="7" class="text-center py-5 text-muted">
+                                    <i class="fa-solid fa-folder-open fa-3x mb-3 opacity-25"></i>
+                                    <p>لا توجد عقود مسجلة حتى الآن.</p>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

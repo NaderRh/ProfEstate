@@ -1,0 +1,52 @@
+﻿@model  RegisterDto
+@{
+    ViewData["Title"] = "حساب جديد";
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
+}
+
+<div class="mb-4 text-center">
+    <h3 class="fw-bold">إنشاء حساب جديد 🚀</h3>
+    <p class="text-muted">انضم إلينا وابدأ إدارة عقاراتك اليوم</p>
+</div>
+
+<form asp-action="Register">
+    <div asp-validation-summary="ModelOnly" class="text-danger small text-center mb-3"></div>
+
+    <div class="form-floating mb-3">
+        <input asp-for="FullName" class="form-control" placeholder="الاسم" />
+        <label asp-for="FullName">الاسم بالكامل</label>
+        <span asp-validation-for="FullName" class="text-danger small"></span>
+    </div>
+
+    <div class="form-floating mb-3">
+        <input asp-for="Email" class="form-control" placeholder="email" />
+        <label asp-for="Email">البريد الإلكتروني</label>
+        <span asp-validation-for="Email" class="text-danger small"></span>
+    </div>
+
+    <div class="form-floating mb-3">
+        <input asp-for="Phone" class="form-control" placeholder="phone" />
+        <label asp-for="Phone">رقم الهاتف</label>
+        <span asp-validation-for="Phone" class="text-danger small"></span>
+    </div>
+
+    <div class="form-floating mb-3">
+        <input asp-for="Password" type="password" class="form-control" placeholder="pass" />
+        <label asp-for="Password">كلمة المرور</label>
+        <span asp-validation-for="Password" class="text-danger small"></span>
+    </div>
+
+    <div class="form-floating mb-4">
+        <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="confirm" />
+        <label asp-for="ConfirmPassword">تأكيد كلمة المرور</label>
+        <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success w-100 py-3 fw-bold rounded-3 shadow-sm">
+        إتمام التسجيل
+    </button>
+</form>
+
+<div class="text-center mt-4">
+    <p class="small text-muted mb-0">لديك حساب بالفعل؟ <a asp-action="Login" class="text-primary fw-bold text-decoration-none">دخول</a></p>
+</div>

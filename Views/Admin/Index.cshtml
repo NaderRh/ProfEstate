@@ -1,0 +1,332 @@
+﻿@model ProfEstate.Models.DashboardModel.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "لوحة التحكم الرئيسية";
+    Layout = "_Layout";
+}
+
+<div class="container-fluid py-4 fade-in">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h6 class="text-uppercase text-muted small fw-bold mb-1">نظرة عامة على النظام</h6>
+            <h2 class="fw-bold text-dark mb-0"><i class="fa-solid fa-gauge-high text-primary me-2"></i> غرفة التحكم</h2>
+        </div>
+        <div class="d-flex gap-2">
+            <a asp-action="Inventory" class="btn btn-outline-primary shadow-sm fw-bold">
+                <i class="fa-solid fa-magnifying-glass me-2"></i> سجل الوحدات
+            </a>
+            <a asp-controller="Payments" asp-action="Index" class="btn btn-dark shadow-sm fw-bold">
+                <i class="fa-solid fa-money-bill-wave me-2"></i> السجل المالي
+            </a>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-xl-3 col-md-6">
+            <div class="card h-100 border-0 shadow-sm border-start border-4 border-primary card-hover-effect">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="text-muted fw-bold text-uppercase small">الملاك</span>
+                        <div class="bg-primary bg-opacity-10 text-primary p-2 rounded-circle">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                    </div>
+                    <h2 class="text-dark fw-bold mb-0">@Model.TotalOwners</h2>
+                </div>
+                <a asp-controller="Owner" asp-action="Index" class="stretched-link"></a>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card h-100 border-0 shadow-sm border-start border-4 border-info card-hover-effect">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="text-muted fw-bold text-uppercase small">المستأجرين</span>
+                        <div class="bg-info bg-opacity-10 text-info p-2 rounded-circle">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                    </div>
+                    <h2 class="text-dark fw-bold mb-0">@Model.TotalTenants</h2>
+                </div>
+                <a asp-controller="Tenants" asp-action="Index" class="stretched-link"></a>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card h-100 border-0 shadow-sm border-start border-4 border-success card-hover-effect">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="text-muted fw-bold text-uppercase small">العقارات</span>
+                        <div class="bg-success bg-opacity-10 text-success p-2 rounded-circle">
+                            <i class="fa-solid fa-city"></i>
+                        </div>
+                    </div>
+                    <h2 class="text-dark fw-bold mb-0">@Model.TotalProperties</h2>
+                </div>
+                <a asp-controller="Properties" asp-action="Index" class="stretched-link"></a>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card h-100 border-0 shadow-sm border-start border-4 border-warning card-hover-effect">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="text-muted fw-bold text-uppercase small">عقود سارية</span>
+                        <div class="bg-warning bg-opacity-10 text-warning p-2 rounded-circle">
+                            <i class="fa-solid fa-file-contract"></i>
+                        </div>
+                    </div>
+                    <h2 class="text-dark fw-bold mb-0">@Model.TotalActiveContracts</h2>
+                </div>
+                <a asp-controller="Contracts" asp-action="Index" class="stretched-link"></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-xl-4 col-md-6">
+            <div class="card h-100 border-0 shadow-sm border-top border-4 border-success">
+                <div class="card-body text-center d-flex flex-column justify-content-center">
+                    <div class="mb-2 text-success opacity-75"><i class="fa-solid fa-sack-dollar fa-2x"></i></div>
+                    <h5 class="text-muted small fw-bold text-uppercase">الإيرادات الشهرية المتوقعة</h5>
+                    <h2 class="fw-bold text-dark mb-0">@Model.TotalExpectedMonthlyRevenue.ToString("N0") <small class="fs-6 text-muted">ج.م</small></h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-4 col-md-6">
+            <div class="card h-100 border-0 shadow-sm border-top border-4 border-info">
+                <div class="card-body text-center d-flex flex-column justify-content-center">
+                    <div class="mb-2 text-info opacity-75"><i class="fa-solid fa-chart-pie fa-2x"></i></div>
+                    <h5 class="text-muted small fw-bold text-uppercase">نسبة الإشغال العامة</h5>
+                    <h2 class="fw-bold text-dark mb-0">@Model.OccupancyRate%</h2>
+                    <div class="progress mt-2 w-75 mx-auto" style="height: 6px;">
+                        <div class="progress-bar bg-info" role="progressbar" style="width: @Model.OccupancyRate%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-4 col-md-6">
+            <div class="card h-100 border-0 shadow-sm border-top border-4 border-danger position-relative card-hover-effect">
+                <div class="card-body text-center d-flex flex-column justify-content-center">
+                    <div class="mb-2 text-danger opacity-75"><i class="fa-solid fa-triangle-exclamation fa-2x"></i></div>
+                    <h5 class="text-muted small fw-bold text-uppercase">صيانة معلقة</h5>
+                    <h2 class="fw-bold text-dark mb-0">@Model.PendingMaintenanceRequests <small class="fs-6 text-muted">طلبات</small></h2>
+                </div>
+                <a href="#maintenanceSection" class="stretched-link"></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="fw-bold m-0 text-danger"><i class="fa-solid fa-triangle-exclamation me-2"></i> عقود تنتهي قريباً</h5>
+                        <p class="text-muted small mb-0">يرجى مراجعة هذه العقود للتجديد أو الإخلاء (خلال 30 يوم).</p>
+                    </div>
+                    <a asp-controller="Contracts" asp-action="Index" class="btn btn-sm btn-light border">عرض كل العقود</a>
+                </div>
+
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="bg-light text-secondary small text-uppercase">
+                                <tr>
+                                    <th class="ps-4">رقم العقد</th>
+                                    <th>المستأجر</th>
+                                    <th>الوحدة</th>
+                                    <th>تاريخ الانتهاء</th>
+                                    <th>المدة المتبقية</th>
+                                    <th class="text-end pe-4">الإجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.ExpiringContracts != null && Model.ExpiringContracts.Any())
+                                {
+                                    @foreach (var item in Model.ExpiringContracts)
+                                    {
+                                        <tr>
+                                            <td class="ps-4 font-monospace fw-bold">@item.ContractNumber</td>
+                                            <td class="fw-bold text-primary">@item.TenantName</td>
+                                            <td><span class="badge bg-secondary bg-opacity-10 text-dark border">@item.UnitName</span></td>
+                                            <td>@item.EndDate.ToString("yyyy-MM-dd")</td>
+                                            <td>
+                                                @if (item.RemainingDays <= 7)
+                                                {
+                                                    <span class="badge bg-danger rounded-pill px-3">
+                                                        <i class="fa-solid fa-fire me-1"></i> باقي @item.RemainingDays أيام
+                                                    </span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-warning text-dark rounded-pill px-3">
+                                                        <i class="fa-regular fa-clock me-1"></i> باقي @item.RemainingDays يوم
+                                                    </span>
+                                                }
+                                            </td>
+                                            <td class="text-end pe-4">
+                                                <a asp-controller="Contracts" asp-action="Details" asp-route-id="@item.ContractId" class="btn btn-sm btn-outline-dark shadow-sm">
+                                                    <i class="fa-solid fa-gear me-1"></i> إدارة
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="6" class="text-center py-5">
+                                            <div class="text-muted opacity-50">
+                                                <i class="fa-solid fa-check-circle fa-3x mb-3 text-success"></i>
+                                                <p class="mb-0 fw-bold">وضع ممتاز!</p>
+                                                <small>لا توجد عقود تنتهي قريباً.</small>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm border-0 border-start border-4 border-warning">
+                <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                    <h5 class="fw-bold m-0 text-warning">
+                        <i class="fa-solid fa-scale-balanced me-2"></i> آخر تسويات التأمين (الخصومات)
+                    </h5>
+                    <small class="text-muted">عمليات إنهاء العقود التي تضمنت خصومات من التأمين</small>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="bg-light text-uppercase small text-muted">
+                                <tr>
+                                    <th class="ps-4">الوحدة</th>
+                                    <th>تاريخ الخروج</th>
+                                    <th>مبلغ التأمين</th>
+                                    <th>المخصوم (تلفيات)</th>
+                                    <th>المسترد للمستأجر</th>
+                                    <th>السبب</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.RecentTerminations != null && Model.RecentTerminations.Any())
+                                {
+                                    @foreach (var item in Model.RecentTerminations)
+                                    {
+                                        <tr>
+                                            <td class="ps-4 fw-bold">@item.UnitNumber</td>
+                                            <td>@item.ActualTerminationDate?.ToString("yyyy-MM-dd")</td>
+                                            <td>@item.SecurityDeposit.ToString("N0")</td>
+                                            <td class="text-danger fw-bold">-@item.DeductedDepositAmount?.ToString("N0")</td>
+                                            <td class="text-success fw-bold">@item.RefundedDepositAmount?.ToString("N0")</td>
+                                            <td class="text-muted small">@item.TerminationReason</td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="6" class="text-center py-4 text-muted small">لا توجد تسويات حديثة.</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr class="my-5 border-0">
+
+    <div id="maintenanceSection" class="row">
+        <div class="col-12">
+            <div class="card shadow-sm border-0 border-start border-4 border-danger">
+                <div class="card-header bg-white py-3">
+                    <h5 class="fw-bold m-0 text-danger">
+                        <i class="fa-solid fa-screwdriver-wrench me-2"></i> طلبات صيانة معلقة
+
+                        
+                    </h5>
+                    <p class="text-muted small mb-0">آخر الطلبات التي تحتاج إلى تدخل (مرتبة حسب الأحدث).</p>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="ps-4">عنوان الطلب</th>
+                                    <th>تاريخ الطلب</th>
+                                    <th>الوحدة / العقار</th>
+                                    <th>المستأجر</th>
+                                    <th class="text-end pe-4">الإجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.PendingMaintenanceList != null && Model.PendingMaintenanceList.Any())
+                                {
+                                    @foreach (var item in Model.PendingMaintenanceList)
+                                    {
+                                        <tr>
+                                            <td class="ps-4 fw-bold text-dark">@item.Title</td>
+                                            <td>
+                                                <div class="d-flex flex-column">
+                                                    <span class="fw-bold">@item.RequestDate.ToString("yyyy-MM-dd")</span>
+                                                    <small class="text-muted">@item.RequestDate.ToString("hh:mm tt")</small>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="d-flex flex-column">
+                                                    <span class="fw-bold text-primary">@item.UnitNumber</span>
+                                                    <small class="text-muted">@item.PropertyName</small>
+                                                </div>
+                                            </td>
+                                            <td>@item.TenantName</td>
+                                            <td class="text-end pe-4">
+                                                <button class="btn btn-sm btn-outline-danger shadow-sm">
+                                                    <i class="fa-solid fa-eye me-1"></i> معاينة
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="5" class="text-center py-5">
+                                            <div class="text-muted opacity-50">
+                                                <i class="fa-solid fa-check-double fa-3x mb-3 text-success"></i>
+                                                <p class="mb-0 fw-bold">كل شيء تحت السيطرة!</p>
+                                                <small>لا توجد طلبات صيانة معلقة حالياً.</small>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<style>
+    .card-hover-effect:hover {
+        transform: translateY(-3px);
+        transition: transform 0.2s ease;
+        cursor: pointer;
+    }
+    /* تحسين التنقل للقسم عند الضغط */
+    html {
+        scroll-behavior: smooth;
+    }
+</style>

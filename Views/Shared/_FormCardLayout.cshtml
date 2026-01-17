@@ -1,0 +1,36 @@
+﻿@{
+    Layout = "_Layout"; // يرث من التخطيط الرئيسي
+    var title = ViewData["Title"] ?? "النموذج";
+    var cardIcon = ViewData["CardIcon"] ?? "fa-solid fa-pen-to-square";
+}
+
+<div class="container-fluid fade-in">
+    <div class="row justify-content-center">
+        <div class="col-lg-10 col-md-12">
+
+            <div class="card shadow-sm border-0 rounded-3">
+                <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center border-bottom">
+                    <h5 class="m-0 fw-bold text-primary">
+                        <i class="@cardIcon me-2"></i> @title
+                    </h5>
+                    <a asp-action="Index" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i> عودة للقائمة
+                    </a>
+                </div>
+
+                <div class="card-body p-4">
+                    @if (!ViewData.ModelState.IsValid && ViewData.ModelState.ErrorCount > 0)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <strong><i class="fa-solid fa-triangle-exclamation"></i> تنبيه:</strong> يرجى مراجعة البيانات المدخلة.
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+
+                    @RenderBody()
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

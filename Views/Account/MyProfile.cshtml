@@ -1,0 +1,114 @@
+﻿@model BLL.DTOs.Account.ProfileSettingsDto
+@{ ViewData["Title"] = "صفحتي الشخصية"; Layout = "_Layout"; }
+
+<style>
+    .profile-cover { height: 200px; background: linear-gradient(120deg, #2b5876 0%, #4e4376 100%); border-radius: 0 0 20px 20px; position: relative; }
+    .profile-card { margin-top: -80px; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border: none; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+    .user-avatar-container { position: relative; width: 140px; height: 140px; margin: 0 auto 15px; }
+    .user-avatar { width: 140px; height: 140px; object-fit: cover; border: 5px solid white; border-radius: 50%; box-shadow: 0 5px 15px rgba(0,0,0,0.15); }
+    .edit-icon { position: absolute; bottom: 5px; right: 5px; background: #4361ee; color: white; width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid white; cursor: pointer; transition: 0.3s; }
+    .edit-icon:hover { transform: scale(1.1); background: #304ffe; }
+    .nav-tabs .nav-link { border: none; color: #666; font-weight: 600; padding: 15px 25px; }
+    .nav-tabs .nav-link.active { color: #4361ee; border-bottom: 3px solid #4361ee; background: transparent; }
+    .info-label { font-size: 0.85rem; color: #888; font-weight: 600; text-transform: uppercase; margin-bottom: 5px; }
+    .info-value { font-size: 1.1rem; color: #333; font-weight: 500; }
+</style>
+
+<div class="profile-cover fade-in">
+    <div class="position-absolute top-0 end-0 p-4">
+        <span class="badge bg-white text-primary px-3 py-2 rounded-pill shadow-sm"><i class="fa-solid fa-user-tag me-1"></i> @Model.Role</span>
+    </div>
+</div>
+
+<div class="container fade-in" style="max-width: 1000px;">
+    <div class="card profile-card mb-4 text-center p-4">
+        <form asp-action="UpdateInfo" enctype="multipart/form-data" method="post" id="avatarForm">
+            <div class="user-avatar-container">
+                <img src="@Model.CurrentProfilePictureUrl" id="previewImg" class="user-avatar" />
+                <label for="fileInput" class="edit-icon" title="تغيير الصورة"><i class="fa-solid fa-camera"></i></label>
+                <input id="fileInput" name="ProfileImage" type="file" class="d-none" accept="image/*" onchange="previewAndSubmit(`event`)" />
+            </div>
+        </form>
+        <h2 class="fw-bold mb-1">@Model.FullName</h2>
+        <p class="text-muted mb-3">@Model.CurrentEmail</p>
+        <div class="d-flex justify-content-center gap-2">
+            <span class="badge bg-light text-dark border px-3 py-2"><i class="fa-solid fa-phone me-1 text-muted"></i> @Model.PhoneNumber</span>
+            <span class="badge bg-light text-dark border px-3 py-2"><i class="fa-solid fa-at me-1 text-muted"></i> @Model.Username</span>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        @if (Model.Role == "Owner") {
+            <div class="col-md-4"><div class="card h-100 border-0 shadow-sm rounded-4 p-3 bg-white border-start border-4 border-info"><div class="d-flex align-items-center"><div class="bg-info bg-opacity-10 p-3 rounded-circle text-info me-3"><i class="fa-solid fa-building fa-2x"></i></div><div><div class="info-label">ممتلكاتي</div><div class="info-value">@Model.OwnerPropertiesCount عقار</div></div></div></div></div>
+            <div class="col-md-4"><div class="card h-100 border-0 shadow-sm rounded-4 p-3 bg-white border-start border-4 border-success"><div class="d-flex align-items-center"><div class="bg-success bg-opacity-10 p-3 rounded-circle text-success me-3"><i class="fa-solid fa-percent fa-2x"></i></div><div><div class="info-label">العمولة</div><div class="info-value">%@Model.OwnerTotalCommission</div></div></div></div></div>
+            <div class="col-md-4"><div class="card h-100 border-0 shadow-sm rounded-4 p-3 bg-white border-start border-4 border-primary"><div class="d-flex align-items-center"><div class="bg-primary bg-opacity-10 p-3 rounded-circle text-primary me-3"><i class="fa-solid fa-list-check fa-2x"></i></div><div><div class="info-label">أحدث
+                الإضافات</div><div class="small fw-bold">@(Model.OwnerRecentProperties?.FirstOrDefault() ?? "-")</div></div></div></div></div>
+        } else if (Model.Role == "Tenant") {
+            <div class="col-md-4"><div class="card h-100 border-0 shadow-sm rounded-4 p-3 bg-white border-start border-4 border-warning"><div class="d-flex align-items-center"><div class="bg-warning bg-opacity-10 p-3 rounded-circle text-warning me-3"><i class="fa-solid fa-house-user fa-2x"></i></div><div><div class="info-label">الوحدة</div><div class="info-value">@Model.TenantCurrentUnit</div></div></div></div></div>
+            <div class="col-md-4"><div class="card h-100 border-0 shadow-sm rounded-4 p-3 bg-white border-start border-4 border-danger"><div class="d-flex align-items-center"><div class="bg-danger bg-opacity-10 p-3 rounded-circle text-danger me-3"><i class="fa-solid fa-file-contract fa-2x"></i></div><div><div class="info-label">العقد</div><div class="info-value">@Model.TenantContractStatus</div></div></div></div></div>
+            <div class="col-md-4"><div class="card h-100 border-0 shadow-sm rounded-4 p-3 bg-white border-start border-4 border-primary"><div class="d-flex align-items-center"><div class="bg-primary bg-opacity-10 p-3 rounded-circle text-primary me-3"><i class="fa-solid fa-money-bill-wave fa-2x"></i></div><div><div class="info-label">الإيجار</div><div class="info-value">@Model.TenantMonthlyRent?.ToString("N0") ج.م</div></div></div></div></div>
+        }
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-5">
+        <div class="card-header bg-white p-0 border-bottom">
+            <ul class="nav nav-tabs" id="myTab" role="tablist">
+                <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#edit">تعديل البيانات</button></li>
+                <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#email">تغيير البريد</button></li>
+                <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#security">كلمة المرور</button></li>
+            </ul>
+        </div>
+        <div class="card-body p-4 bg-white">
+            @if (TempData["SuccessMessage"] != null) { <div class="alert alert-success py-2">@TempData["SuccessMessage"]</div> }
+            @if (TempData["ErrorMessage"] != null) { <div class="alert alert-danger py-2">@TempData["ErrorMessage"]</div> }
+
+            <div class="tab-content">
+                <div class="tab-pane fade show active" id="edit">
+                    <form asp-action="UpdateInfo" method="post">
+                        <input name="FullName" value="@Model.FullName" class="form-control mb-3" placeholder="الاسم" />
+                        <input name="NewUserName" value="@Model.Username" class="form-control mb-3" placeholder="المستخدم" />
+                        <input name="PhoneNumber" value="@Model.PhoneNumber" class="form-control mb-3" placeholder="الهاتف" />
+                        <button class="btn btn-primary w-100">حفظ التغييرات</button>
+                    </form>
+                </div>
+                <div class="tab-pane fade" id="email">
+                    <form asp-action="ChangeEmail" method="post">
+                        <div class="alert alert-warning small"><i class="fa-solid fa-shield-halved me-2"></i> لأمانك، سنرسل رمز تحقق لبريدك الحالي.</div>
+                        <input name="NewEmail" type="email" class="form-control mb-3" placeholder="البريد الجديد" required />
+                        <div class="input-group mb-3">
+                            <input name="OtpCode" class="form-control" placeholder="رمز OTP" required />
+                            <button type="button" onclick="sendOtp(this)" class="btn btn-dark">طلب الرمز</button>
+                        </div>
+                        <button class="btn btn-warning w-100">تغيير وتفعيل</button>
+                    </form>
+                </div>
+                <div class="tab-pane fade" id="security">
+                    <form asp-action="ChangePassword" method="post">
+                        <input name="OtpCode" class="form-control mb-3" placeholder="رمز OTP (مطلوب)" required />
+                        <button type="button" onclick="sendOtp(this)" class="btn btn-outline-dark w-100 mb-3">إرسال الرمز للإيميل</button>
+                        <input name="OldPassword" type="password" class="form-control mb-3" placeholder="الحالية" />
+                        <input name="NewPassword" type="password" class="form-control mb-3" placeholder="الجديدة" />
+                        <button class="btn btn-danger w-100">تحديث</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function previewAndSubmit(event) {
+            const reader = new FileReader();
+            reader.onload = function(){ document.getElementById('previewImg').src = reader.result; };
+            reader.readAsDataURL(event.target.files[0]);
+        }
+        function sendOtp(btn) {
+            const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+            btn.innerHTML = '...'; btn.disabled = true;
+            fetch('/Account/SendSecurityOtp', { method: 'POST', headers: { 'RequestVerificationToken': token } })
+                .then(r => { if(r.ok) alert('تم الإرسال'); else alert('خطأ'); })
+                .finally(() => { btn.innerHTML = 'إرسال الرمز'; btn.disabled = false; });
+        }
+    </script>
+}

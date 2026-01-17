@@ -1,0 +1,475 @@
+﻿@using DAL.Common.Enums
+@model ProfEstate.Models.OwnerModels.OwnerDashboardViewModel
+
+@{
+    ViewData["Title"] = "لوحة متابعة الأعمال";
+    Layout = "_Layout";
+}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="container-fluid p-4 fade-in">
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm border-0 border-start border-5 border-success">
+            <i class="fa-solid fa-circle-check me-2"></i> @TempData["Success"]
+            <button class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm border-0 border-start border-5 border-danger">
+            <i class="fa-solid fa-circle-xmark me-2"></i> @TempData["Error"]
+            <button class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="d-flex justify-content-between align-items-end mb-4">
+        <div>
+            <h6 class="text-uppercase text-muted small fw-bold mb-1">نظرة عامة على الاستثمار</h6>
+            <h2 class="fw-bold text-dark mb-0">لوحة المالك</h2>
+        </div>
+        <div>
+            <a asp-controller="Owner" asp-action="DownloadReport" class="btn btn-outline-dark shadow-sm fw-bold">
+                <i class="fa-solid fa-file-pdf me-2"></i> تقرير مالي
+            </a>
+        </div>
+    </div>
+
+    @if (Model.RecentActions != null && Model.RecentActions.Any())
+    {
+        <div class="mb-4">
+            <h6 class="text-muted fw-bold small text-uppercase mb-3 ps-1">
+                <i class="fa-regular fa-bell me-1"></i> إجراءات مطلوبة
+            </h6>
+            <div class="row g-3">
+                @foreach (var action in Model.RecentActions)
+                {
+                    <div class="col-md-6 col-lg-3">
+                        <div onclick="navigateTo('@action.LinkUrl')"
+                             class="alert alert-@(action.Type.ToLower()) border-0 shadow-sm d-flex align-items-center mb-0 p-3 h-100 alert-hover position-relative overflow-hidden"
+                             style="cursor: pointer; transition: transform 0.2s;">
+
+                            <div class="fs-2 me-3">
+                                @if (action.Type == "Warning")
+                                {
+                                    <i class="fa-solid fa-triangle-exclamation"></i>
+                                }
+                                else if (action.Type == "Danger")
+                                {
+                                    <i class="fa-solid fa-circle-xmark"></i>
+                                }
+                                else if (action.Type == "Success")
+                                {
+                                    <i class="fa-solid fa-check-double"></i>
+                                }
+                                else
+                                {
+                                    <i class="fa-solid fa-circle-info"></i>
+                                }
+                            </div>
+
+                            <div>
+                                <h6 class="fw-bold mb-1 text-dark">@action.Title</h6>
+                                <p class="mb-0 small opacity-75 lh-sm text-secondary">@action.SubTitle</p>
+                            </div>
+
+                            <div class="ms-auto ps-2 opacity-25">
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="bg-primary bg-opacity-10 text-primary p-3 rounded-4">
+                            <i class="fa-solid fa-sack-dollar fa-xl"></i>
+                        </div>
+                        <span class="badge bg-light text-muted border">إجمالي</span>
+                    </div>
+                    <h3 class="fw-bold mb-1 text-primary">@Model.TotalMonthlyRevenue.ToString("N0") <small class="fs-6">ج.م</small></h3>
+                    <p class="text-muted small mb-0 fw-bold">الدخل الكلي (Gross)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100 border-bottom border-4 border-success">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="bg-success bg-opacity-10 text-success p-3 rounded-4">
+                            <i class="fa-solid fa-wallet fa-xl"></i>
+                        </div>
+                        <span class="badge bg-success bg-opacity-10 text-success">الصافي</span>
+                    </div>
+                    <h3 class="fw-bold mb-1 text-success">@Model.TotalNetProfit.ToString("N0") <small class="fs-6">ج.م</small></h3>
+                    <p class="text-muted small mb-0 fw-bold">صافي الربح (Net Profit)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-controller="Properties" asp-action="Index" class="text-decoration-none">
+                <div class="card border-0 shadow-sm h-100 card-hover-effect">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="bg-dark bg-opacity-10 text-dark p-3 rounded-4">
+                                <i class="fa-solid fa-building fa-xl"></i>
+                            </div>
+                            <span class="badge bg-light text-dark border">@Model.OccupiedUnits مؤجرة</span>
+                        </div>
+                        <h3 class="fw-bold mb-1 text-dark">@Model.TotalUnits</h3>
+                        <p class="text-muted small mb-0 fw-bold">وحدة عقارية</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-3">
+            <a asp-controller="Contracts" asp-action="Index" class="text-decoration-none">
+                <div class="card border-0 shadow-sm h-100 card-hover-effect">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="bg-warning bg-opacity-10 text-warning p-3 rounded-4">
+                                <i class="fa-solid fa-file-contract fa-xl"></i>
+                            </div>
+                            @if (Model.ExpiringContractsCount > 0)
+                            {
+                                <span class="badge bg-danger rounded-pill">!</span>
+                            }
+                        </div>
+                        <h3 class="fw-bold mb-1 text-dark">@Model.ExpiringContractsCount</h3>
+                        <p class="text-muted small mb-0 fw-bold">عقود تنتهي قريباً</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-0 py-3 d-flex justify-content-between align-items-center">
+                    <h6 class="fw-bold m-0 text-dark"><i class="fa-solid fa-chart-line me-2 text-primary"></i> التحليل المالي</h6>
+                    <div class="small">
+                        <span class="badge bg-primary me-2">الدخل الكلي</span>
+                        <span class="badge bg-success">صافي الربح</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <canvas id="financeChart" style="max-height: 350px;"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+@if (Model.PendingPayments != null && Model.PendingPayments.Any())
+    {
+        <div id="pendingPaymentsSection" class="card border-0 shadow-sm mb-4 border-start border-4 border-warning">
+            <div class="card-header bg-warning bg-opacity-10 py-3 d-flex justify-content-between align-items-center border-0">
+                <h5 class="fw-bold text-dark mb-0">
+                    <i class="fa-solid fa-wallet me-2"></i> مدفوعات بانتظار موافقتك
+                </h5>
+                <span class="badge bg-dark rounded-pill">@Model.PendingPayments.Count طلبات</span>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 bg-white">
+                    <thead class="bg-light text-muted small text-uppercase">
+                        <tr>
+                            <th class="ps-4">المستأجر / الوحدة</th>
+                            <th>التفاصيل</th>
+                            <th>الكاش المستلم</th>
+                            <th>خصم صيانة</th>
+                            <th>صافي التسوية</th>
+                            <th>الإيصال</th>
+                            <th class="text-end pe-4">قرارك</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var payment in Model.PendingPayments)
+                        {
+                            <tr>
+                                <td class="ps-4">
+                                    <div class="d-flex flex-column">
+                                        <span class="fw-bold text-primary">@payment.TenantName</span>
+                                        <small class="text-muted">@payment.UnitNumber - @payment.PropertyName</small>
+                                    </div>
+                                </td>
+                                
+                                <td>
+                                    <span class="badge bg-light text-dark border">@payment.Month</span>
+                                    <div class="small text-muted mt-1">@payment.PaymentMethod</div>
+                                </td>
+
+                                <td class="fw-bold text-success fs-5">@payment.AmountPaid.ToString("N0")</td>
+
+                                <td>
+                                    @if (payment.DeductionAmount > 0)
+                                    {
+                                        <div class="d-flex flex-column">
+                                            <span class="text-danger fw-bold">@payment.DeductionAmount.ToString("N0")</span>
+                                            <small class="text-muted" style="font-size: 0.75rem;" data-bs-toggle="tooltip" title="@payment.DeductionReason">
+                                                @payment.DeductionReason
+                                            </small>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small">--</span>
+                                    }
+                                </td>
+
+                                <td class="fw-bold">
+                                    @((payment.AmountPaid + payment.DeductionAmount).ToString("N0"))
+                                </td>
+
+                                <td>
+                                    @if (!string.IsNullOrEmpty(payment.ReceiptImageUrl))
+                                    {
+                                        <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#receiptModal-@payment.Id">
+                                            <i class="fa-solid fa-image me-1"></i> معاينة
+                                            </button>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small">--</span>
+                                    }
+                                    
+                                    @if (!string.IsNullOrEmpty(payment.Notes))
+                                    {
+                                        <i class="fa-solid fa-circle-info text-info ms-2" data-bs-toggle="tooltip" title="@payment.Notes"></i>
+                                    }
+                                </td>
+                                
+                                <td class="text-end pe-4">
+                                    <div class="d-flex justify-content-end gap-2">
+                                        <form asp-controller="Owner" asp-action="ConfirmPayment" method="post">
+                                            <input type="hidden" name="transactionId" value="@payment.Id" />
+                                            <input type="hidden" name="decision" value="true" />
+                                            <button type="submit" class="btn btn-sm btn-success fw-bold px-3">
+                                                <i class="fa-solid fa-check"></i> قبول
+                                            </button>
+                                        </form>
+
+                                        <button type="button" class="btn btn-sm btn-outline-danger px-3" data-bs-toggle="modal" data-bs-target="#rejectModal-@payment.Id">
+                                            <i class="fa-solid fa-xmark"></i> رفض
+                                        </button>
+                                    </div>
+
+                                    <div class="modal fade" id="receiptModal-@payment.Id" tabindex="-1">
+                                        <div class="modal-dialog modal-dialog-centered modal-lg">
+                                            <div class="modal-content">
+                                                <div class="modal-header border-0">
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                </div>
+                                                <div class="modal-body text-center bg-light">
+                                                    <img src="@payment.ReceiptImageUrl" class="img-fluid rounded shadow-sm" style="max-height: 70vh;" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="modal fade" id="rejectModal-@payment.Id" tabindex="-1">
+                                        <div class="modal-dialog modal-dialog-centered">
+                                            <form asp-controller="Owner" asp-action="ConfirmPayment" method="post" class="w-100 text-start">
+                                                <div class="modal-content">
+                                                    <div class="modal-header bg-danger text-white">
+                                                        <h6 class="modal-title fw-bold">رفض الدفعة</h6>
+                                                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        <input type="hidden" name="transactionId" value="@payment.Id" />
+                                                        <input type="hidden" name="decision" value="false" />
+                                                        <label class="form-label fw-bold small">سبب الرفض (سيظهر للمستأجر):</label>
+                                                        <textarea name="rejectionReason" class="form-control" rows="3" required placeholder="مثال: المبلغ لم يصل للحساب..."></textarea>
+                                                    </div>
+                                                    <div class="modal-footer border-0 bg-light">
+                                                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">إلغاء</button>
+                                                        <button type="submit" class="btn btn-danger fw-bold">تأكيد الرفض</button>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+
+    <div id="maintenanceSection" class="card border-0 shadow-sm">
+        <div class="card-header bg-white border-0 py-3">
+            <h6 class="fw-bold m-0 text-primary"><i class="fa-solid fa-screwdriver-wrench me-2"></i> آخر طلبات الصيانة</h6>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light text-muted small text-uppercase">
+                    <tr>
+                        <th class="ps-4">المشكلة</th>
+                        <th>المكان</th>
+                        <th>التاريخ</th>
+                        <th>الحالة</th>
+                        <th class="text-end pe-4">التفاصيل</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.RecentMaintenanceRequests.Any())
+                    {
+                        @foreach (var req in Model.RecentMaintenanceRequests)
+                        {
+                            <tr>
+                                <td class="ps-4 fw-bold">@req.Title</td>
+                                <td>@req.PropertyName - @req.UnitNumber</td>
+                                <td class="text-muted small">@req.RequestDate.ToString("yyyy/MM/dd")</td>
+                                <td>
+                                    @if (req.Status == "Pending")
+                                    {
+                                        <span class="badge bg-warning text-dark">جديد</span>
+                                    }
+                                    else if (req.Status == "InProgress")
+                                    {
+                                        <span class="badge bg-primary">جاري العمل</span>
+                                    }
+                                    else if (req.Status == "Resolved")
+                                    {
+                                        <span class="badge bg-info">بانتظار التأكيد</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success">مكتمل</span>
+                                    }
+                                </td>
+                                <td class="text-end pe-4">
+                                    <a asp-action="MaintenanceDetails" asp-route-id="@req.Id" class="btn btn-sm btn-light border shadow-sm">عرض</a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr><td colspan="5" class="text-center py-4 text-muted">لا توجد طلبات صيانة حديثة.</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // ✅ دالة الانتقال السحرية (لحل مشكلة عدم الضغط والنزول السلس)
+    function navigateTo(url) {
+        if (!url) return;
+        // إذا كان الرابط داخلياً (يبدأ بـ #)
+        if (url.startsWith('#')) {
+            const element = document.querySelector(url);
+            if (element) {
+                // حساب المسافة بدقة
+                const headerOffset = 100; // اترك مسافة للهيدر
+                const elementPosition = element.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                // تنفيذ النزول السلس
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: "smooth"
+                });
+
+                // ومضة بسيطة ليعرف المستخدم أين وصل
+                element.style.transition = "background-color 0.5s ease";
+                const originalBg = element.style.backgroundColor;
+                element.style.backgroundColor = "rgba(255, 193, 7, 0.1)"; // أصفر فاتح
+                setTimeout(() => {
+                    element.style.backgroundColor = originalBg;
+                }, 1500);
+            }
+        }
+        // إذا كان الرابط لصفحة أخرى
+        else {
+            window.location.href = url;
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        // إعداد الرسم البياني
+        var ctx = document.getElementById('financeChart').getContext('2d');
+
+        var gradientNet = ctx.createLinearGradient(0, 0, 0, 400);
+        gradientNet.addColorStop(0, 'rgba(25, 135, 84, 0.2)');
+        gradientNet.addColorStop(1, 'rgba(25, 135, 84, 0)');
+
+        var gradientGross = ctx.createLinearGradient(0, 0, 0, 400);
+        gradientGross.addColorStop(0, 'rgba(13, 110, 253, 0.1)');
+        gradientGross.addColorStop(1, 'rgba(13, 110, 253, 0)');
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: JSON.parse('@Html.Raw(Json.Serialize(Model.RevenueMonths))'),
+                datasets: [
+                    {
+                        label: 'الدخل الكلي',
+                        data: JSON.parse('@Html.Raw(Json.Serialize(Model.MonthlyGrossRevenueData))'),
+                        borderColor: '#0d6efd',
+                        backgroundColor: gradientGross,
+                        borderWidth: 2,
+                        tension: 0.4,
+                        pointRadius: 0,
+                        borderDash: [5, 5]
+                    },
+                    {
+                        label: 'صافي الربح',
+                        data: JSON.parse('@Html.Raw(Json.Serialize(Model.MonthlyNetProfitData))'),
+                        borderColor: '#198754',
+                        backgroundColor: gradientNet,
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#fff',
+                        pointBorderColor: '#198754'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: { legend: { position: 'top', align: 'end' } },
+                scales: {
+                    y: { beginAtZero: true, grid: { borderDash: [5, 5], color: '#f0f0f0' } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // تفعيل التلميحات (Tooltips)
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        })
+    });
+</script>
+
+<style>
+    .card-hover-effect:hover {
+        transform: translateY(-5px);
+        transition: transform 0.2s;
+        cursor: pointer;
+    }
+
+    .alert-hover:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+    }
+</style>

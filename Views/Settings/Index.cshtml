@@ -1,0 +1,131 @@
+﻿@model ProfileSettingsDto
+@{
+    ViewData["Title"] = "إعدادات الحساب";
+    Layout = "_Layout";
+}
+
+<div class="container-fluid py-4">
+    
+    <div class="card border-0 shadow-sm rounded-4 mb-4 overflow-hidden">
+        <div class="bg-primary bg-gradient p-5 text-center text-white" style="background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);">
+            <div class="position-relative d-inline-block mt-3">
+                <img src="@Model.CurrentProfilePictureUrl" class="rounded-circle border border-4 border-white shadow" 
+                     style="width: 130px; height: 130px; object-fit: cover;" alt="Profile" />
+                
+                <label for="pageFileInput" class="position-absolute bottom-0 end-0 bg-white text-primary rounded-circle shadow p-2" 
+                       style="cursor: pointer; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;" 
+                       title="تغيير الصورة">
+                    <i class="fa-solid fa-camera"></i>
+                </label>
+
+                <form asp-controller="Settings" asp-action="UpdateAvatar" method="post" enctype="multipart/form-data" id="pageAvatarForm" class="d-none">
+                    <input id="pageFileInput" name="ProfileImage" type="file" accept="image/*" 
+                           onchange="document.getElementById('pageAvatarForm').submit();" />
+                </form>
+            </div>
+            <h3 class="fw-bold mt-3 mb-1">@Model.FullName</h3>
+            <span class="badge bg-white text-primary px-3 py-2 rounded-pill">@Model.Role</span>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-3">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="list-group list-group-flush p-2">
+                    <a href="#basic-info" data-bs-toggle="list" class="list-group-item list-group-item-action active rounded-3 py-3 mb-1 border-0">
+                        <i class="fa-solid fa-user-pen me-3 text-primary"></i> المعلومات الشخصية
+                    </a>
+                    <a href="#security" data-bs-toggle="list" class="list-group-item list-group-item-action rounded-3 py-3 border-0">
+                        <i class="fa-solid fa-shield-halved me-3 text-danger"></i> الأمان (إيميل / كلمة سر)
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-9">
+            @if (TempData["Success"] != null) { <div class="alert alert-success border-0 shadow-sm"><i class="fa-solid fa-check me-2"></i> @TempData["Success"]</div> }
+            @if (TempData["Error"] != null) { <div class="alert alert-danger border-0 shadow-sm"><i class="fa-solid fa-circle-exclamation me-2"></i> @TempData["Error"]</div> }
+
+            <div class="tab-content">
+                
+                <div class="tab-pane fade show active" id="basic-info">
+                    <div class="card border-0 shadow-sm rounded-4">
+                        <div class="card-header bg-white py-3 fw-bold border-bottom">تحديث البيانات</div>
+                        <div class="card-body p-4">
+                            <form asp-controller="Settings" asp-action="UpdateBasicInfo" method="post">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <label class="form-label text-muted small fw-bold">الاسم بالكامل</label>
+                                        <input name="FullName" value="@Model.FullName" class="form-control" />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label text-muted small fw-bold">اسم المستخدم</label>
+                                        <input name="UserName" value="@Model.Username" class="form-control" />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label text-muted small fw-bold">رقم الهاتف</label>
+                                        <input name="PhoneNumber" value="@Model.PhoneNumber" class="form-control" readonly disabled />
+                                    </div>
+                                    <div class="col-12 text-end mt-4">
+                                        <button type="submit" class="btn btn-primary px-5 fw-bold">حفظ التغييرات</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="security">
+                    <div class="row g-4">
+
+                        <div class="col-md-12">
+                            <div class="card border-0 shadow-sm rounded-4 border-start border-4 border-warning">
+                                <div class="card-body p-4">
+                                    <h5 class="fw-bold mb-3">تغيير البريد الإلكتروني</h5>
+
+                                    <form asp-controller="Account" asp-action="RequestEmailChange" method="post" class="row g-2 align-items-end">
+                                        <div class="col-md-9">
+                                            <label class="form-label small text-muted">البريد الجديد</label>
+                                            <input name="NewEmail" type="email" class="form-control" placeholder="name@example.com" required />
+                                        </div>
+                                        <div class="col-md-3">
+                                            <button type="submit" class="btn btn-warning w-100 fw-bold">تغيير (OTP)</button>
+                                        </div>
+                                    </form>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12">
+                            <div class="card border-0 shadow-sm rounded-4 border-start border-4 border-danger">
+                                <div class="card-body p-4">
+                                    <h5 class="fw-bold mb-3">تغيير كلمة المرور</h5>
+
+                                    <form asp-controller="Account" asp-action="RequestPasswordChange" method="post">
+                                        <div class="row g-3">
+                                            <div class="col-md-6">
+                                                <label class="form-label small text-muted">كلمة المرور الحالية</label>
+                                                <input name="OldPassword" type="password" class="form-control" required />
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label small text-muted">كلمة المرور الجديدة</label>
+                                                <input name="NewPassword" type="password" class="form-control" required />
+                                            </div>
+                                            <div class="col-12 text-end">
+                                                <button type="submit" class="btn btn-danger px-4 fw-bold">تغيير (OTP)</button>
+                                            </div>
+                                        </div>
+                                    </form>
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

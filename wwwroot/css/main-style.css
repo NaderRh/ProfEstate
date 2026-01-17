@@ -1,0 +1,267 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');
+
+:root {
+    --primary-color: #4361ee;
+    --secondary-color: #3f37c9;
+    --accent-color: #4895ef;
+    --success-color: #4cc9f0;
+    --dark-bg: #1e1e2d;
+    --light-bg: #f9f9fa;
+    --sidebar-width: 260px;
+    --card-radius: 15px;
+    --transition-speed: 0.3s;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: var(--light-bg);
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   2. الشريط الجانبي (Sidebar)
+   ========================================= */
+.sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    right: 0; /* RTL Support */
+    background: var(--dark-bg);
+    color: #fff;
+    transition: all var(--transition-speed);
+    z-index: 1000;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+}
+
+.sidebar-header {
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.brand-logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--success-color);
+    text-decoration: none;
+}
+
+.sidebar-menu {
+    padding: 20px 0;
+    list-style: none;
+}
+
+    .sidebar-menu li a {
+        display: flex;
+        align-items: center;
+        padding: 12px 25px;
+        color: #a6a6b7;
+        text-decoration: none;
+        font-weight: 600;
+        transition: var(--transition-speed);
+        border-right: 4px solid transparent;
+    }
+
+        .sidebar-menu li a:hover,
+        .sidebar-menu li a.active {
+            color: #fff;
+            background: rgba(255,255,255,0.05);
+            border-right-color: var(--primary-color);
+        }
+
+        .sidebar-menu li a i {
+            margin-left: 15px; /* مسافة للأيقونة في العربي */
+            width: 25px;
+            text-align: center;
+        }
+
+/* =========================================
+   3. المحتوى الرئيسي (Main Content)
+   ========================================= */
+.main-content {
+    margin-right: var(--sidebar-width); /* RTL */
+    padding: 20px;
+    transition: all var(--transition-speed);
+}
+
+.top-navbar {
+    background: #fff;
+    padding: 15px 30px;
+    border-radius: var(--card-radius);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+/* =========================================
+   4. البطاقات والداشبورد (Cards & Dashboard)
+   ========================================= */
+.kpi-card {
+    background: #fff;
+    border-radius: var(--card-radius);
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+    border: none;
+    transition: transform var(--transition-speed);
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+}
+
+    .kpi-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    }
+
+.kpi-icon-bg {
+    position: absolute;
+    left: -10px;
+    bottom: -10px;
+    font-size: 5rem;
+    opacity: 0.05;
+    transform: rotate(15deg);
+}
+
+.chart-container {
+    background: #fff;
+    border-radius: var(--card-radius);
+    padding: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+    margin-bottom: 20px;
+}
+
+.quick-action-btn {
+    display: block;
+    background: #fff;
+    padding: 20px;
+    border-radius: var(--card-radius);
+    text-align: center;
+    color: var(--secondary-color);
+    text-decoration: none;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+    transition: all 0.2s;
+    border: 1px solid transparent;
+}
+
+    .quick-action-btn:hover {
+        border-color: var(--primary-color);
+        color: var(--primary-color);
+        background: #f8f9ff;
+        transform: scale(1.03);
+    }
+
+/* =========================================
+   5. Animations
+   ========================================= */
+.fade-in {
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Progress Bars Custom */
+.progress {
+    height: 8px;
+    border-radius: 5px;
+    background-color: #e9ecef;
+}
+.avatar {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: transform 0.2s;
+}
+
+/* تنسيق الصورة الرمزية الكبيرة في صفحة التفاصيل */
+.avatar-lg {
+    width: 100px;
+    height: 100px;
+    font-size: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* تحسين شكل الجدول */
+.table th {
+    font-weight: 600;
+    color: #6c757d;
+    background-color: #f8f9fa;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.table td {
+    vertical-align: middle;
+}
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    overflow: hidden;
+}
+
+.auth-sidebar {
+    flex: 1;
+    background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80'); /* صورة برج فخم */
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: none; /* يخفى في الموبايل */
+}
+
+    .auth-sidebar::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(to bottom, rgba(67, 97, 238, 0.4), rgba(30, 30, 45, 0.8));
+    }
+
+    .auth-sidebar .auth-text {
+        position: absolute;
+        bottom: 50px;
+        right: 50px; /* RTL */
+        color: white;
+        z-index: 2;
+    }
+
+.auth-form-container {
+    flex: 0 0 500px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.05);
+}
+
+@media (min-width: 992px) {
+    .auth-sidebar {
+        display: block;
+    }
+}
+
+@media (max-width: 991px) {
+    .auth-form-container {
+        flex: 1;
+    }
+}

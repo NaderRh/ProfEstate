@@ -1,0 +1,136 @@
+﻿@model IEnumerable<ProfEstate.Models.UnitViewModel.UnitsViewModel>
+@using DAL.Common.Enums
+@{
+    ViewData["Title"] = "وحدات العقار";
+    Layout = null; // لأنه يحمل بـ AJAX غالباً
+    bool isAdmin = User.IsInRole("Admin");
+}
+
+<div id="mainContent" class="fade-in">
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5 bg-white rounded-4 shadow-sm border border-dashed">
+            <i class="fa-solid fa-box-open fa-3x text-muted mb-3 opacity-25"></i>
+            <h5 class="text-muted fw-bold">لا توجد وحدات مضافة لهذا العقار بعد.</h5>
+            @if (isAdmin)
+            {
+                <p class="text-muted small">يمكنك البدء بإضافة وحدات من الزر في الأعلى.</p>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var unit in Model)
+            {
+                // 1. تحديد لون الحالة
+                string statusColor = unit.Status == "Vacant" ? "success" : (unit.Status == "Occupied" ? "danger" : "warning");
+                string statusText = unit.Status == "Vacant" ? "شاغرة" : (unit.Status == "Occupied" ? "مؤجرة" : "صيانة");
+                string icon = unit.Status == "Occupied" ? "fa-user-check" : "fa-key";
+
+                // 2. تحديد أيقونة النوع (بافتراض أنك مررت UnitType في الـ ViewModel)
+                // إذا لم تمررها كـ Enum، يمكنك الاعتماد على string
+                string typeIcon = "fa-house"; // افتراضي (سكني)
+                string typeName = "وحدة";
+
+                // منطق بسيط للأيقونات (يمكنك تحسينه إذا كانت UnitType متاحة في الـ ViewModel)
+                // سأفترض هنا أنك أضفت UnitType للـ ViewModel كـ Enum أو String
+                // ولكن للكود الآمن الآن سأعتمد على عدد الغرف أو السعر مؤقتاً أو أضع أيقونة عامة
+                // ✅ قم بتعديل هذا السطر بعد إضافة UnitType للـ ViewModel
+                // var typeVal = unit.UnitType; 
+                // if (typeVal == UnitType.Commercial) { typeIcon = "fa-shop"; typeName="محل"; } ...
+                
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 transition-hover position-relative overflow-hidden">
+                        
+                        <div class="position-absolute top-0 end-0 bottom-0 bg-@statusColor" style="width: 5px;"></div>
+
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                    <small class="text-muted text-uppercase" style="font-size: 0.7rem;">رقم الوحدة</small>
+                                    <h4 class="fw-bold text-dark mb-0 mt-1">@unit.UnitNumber</h4>
+                                </div>
+                                <span class="badge bg-@statusColor bg-opacity-10 text-@statusColor px-3 py-2 rounded-pill">
+                                    <i class="fa-solid @icon me-1"></i> @statusText
+                                </span>
+                            </div>
+
+                            <div class="row g-2 mb-3">
+                                <div class="col-6">
+                                    <div class="bg-light p-2 rounded-3 text-center">
+                                        <small class="text-muted d-block" style="font-size: 0.65rem;">الدور</small>
+                                        <span class="fw-bold text-dark">@unit.Floor</span>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="bg-light p-2 rounded-3 text-center">
+                                        <small class="text-muted d-block" style="font-size: 0.65rem;">الغرف/المساحة</small>
+                                        <span class="fw-bold text-dark">@unit.Rooms</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center border-top pt-3 mt-2">
+                                <div>
+                                    <small class="text-muted d-block" style="font-size: 0.7rem;">الإيجار الشهري</small>
+                                    <span class="text-primary fw-bold fs-5">@unit.RentPrice.ToString("N0")</span> <small class="text-muted">ج.م</small>
+                                </div>
+
+                                <div class="dropdown">
+                                    <button class="btn btn-light btn-sm rounded-circle shadow-sm" type="button" data-bs-toggle="dropdown">
+                                        <i class="fa-solid fa-ellipsis-vertical text-muted"></i>
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg">
+                                        <li>
+                                            <a class="dropdown-item py-2" href="/Units/Details/@unit.Id">
+                                                <i class="fa-solid fa-eye text-info me-2 w-20px"></i> التفاصيل
+                                            </a>
+                                        </li>
+                                        @if (isAdmin)
+                                        {
+                                            <li>
+                                                <a class="dropdown-item py-2" href="/Units/Edit/@unit.Id">
+                                                    <i class="fa-solid fa-pen text-warning me-2 w-20px"></i> تعديل
+                                                </a>
+                                            </li>
+                                            <li><hr class="dropdown-divider"></li>
+                                            <li>
+                                                <a class="dropdown-item py-2 text-danger" href="/Units/Delete/@unit.Id">
+                                                    <i class="fa-solid fa-trash me-2 w-20px"></i> حذف
+                                                </a>
+                                            </li>
+                                        }
+                                    </ul>
+                                </div>
+                            </div>
+
+                            @if (unit.Status == "Occupied" && !string.IsNullOrEmpty(unit.TenantName))
+                            {
+                                <div class="mt-3 pt-2 border-top">
+                                    <small class="text-muted"><i class="fa-solid fa-user me-1"></i> @unit.TenantName</small>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<style>
+    .transition-hover {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .transition-hover:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 .5rem 1rem rgba(0,0,0,.15) !important;
+        }
+
+    .w-20px {
+        width: 20px;
+        display: inline-block;
+        text-align: center;
+    }
+</style>

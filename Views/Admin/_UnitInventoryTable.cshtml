@@ -1,0 +1,59 @@
+﻿@model  UnitSearchViewModel
+
+@if (Model.Results != null && Model.Results.Any())
+{
+    <div class="card border-0 shadow-sm fade-in">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="py-3 ps-3">رقم الوحدة</th>
+                            <th>العقار</th>
+                            <th>الموقع</th>
+                            <th>السعر</th>
+                            <th>المالك</th>
+                            <th>الحالة</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Results)
+                        {
+                            <tr>
+                                <td class="ps-3 fw-bold text-primary">@item.UnitNumber</td>
+                                <td>
+                                    <div>@item.PropertyName</div>
+                                    <small class="text-muted">@item.Rooms غرف - دور @item.Floor</small>
+                                </td>
+                                <td>@item.City</td>
+                                <td class="fw-bold">@item.Price.ToString("N0") ج.م</td>
+                                <td>@item.OwnerName</td>
+                                <td>
+                                    @if (item.Status == "Vacant")
+                                    {
+                                        <span class="badge bg-success bg-opacity-10 text-success px-3 py-2 rounded-pill">متاحة</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary bg-opacity-10 text-dark px-3 py-2 rounded-pill">مؤجرة</span>
+                                    }
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-dark"><i class="fa-solid fa-eye"></i></button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="text-center py-5 text-muted fade-in">
+        <i class="fa-solid fa-box-open fa-3x mb-3 opacity-25"></i>
+        <p>لا توجد وحدات تطابق البحث.</p>
+    </div>
+}

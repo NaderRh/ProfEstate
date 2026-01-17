@@ -1,0 +1,105 @@
+﻿@model ProfEstate.Models.LeaseContractViewModel.ContractViewModel
+@using DAL.Common.Enums
+@{
+    ViewData["Title"] = "توقيع عقد إيجار";
+    Layout = "_Layout";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-dark text-white py-4 d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-1 fw-bold"><i class="fa-solid fa-file-signature me-2"></i> عقد إيجار جديد</h5>
+                        <small class="opacity-75">إنشاء العقد وتوليد الجدول المالي تلقائياً</small>
+                    </div>
+                    <div class="bg-white text-dark rounded-circle p-3 shadow-sm">
+                        <i class="fa-solid fa-handshake fa-xl"></i>
+                    </div>
+                </div>
+                
+                <div class="card-body p-5">
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-4"></div>
+
+                        <h6 class="text-primary fw-bold text-uppercase mb-3 small border-bottom pb-2">أطراف التعاقد</h6>
+                        <div class="row g-4 mb-4">
+                            <div class="col-md-6">
+                                <label asp-for="Data.TenantId" class="form-label fw-bold">المستأجر <span class="text-danger">*</span></label>
+                                <select asp-for="Data.TenantId" asp-items="Model.TenantsList" class="form-select form-select-lg bg-light border-0">
+                                    <option value="">-- اختر المستأجر --</option>
+                                </select>
+                                <span asp-validation-for="Data.TenantId" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Data.UnitId" class="form-label fw-bold">الوحدة (الشاغرة فقط) <span class="text-danger">*</span></label>
+                                <select asp-for="Data.UnitId" asp-items="Model.VacantUnitList" class="form-select form-select-lg bg-light border-0">
+                                    <option value="">-- اختر الوحدة --</option>
+                                </select>
+                                <span asp-validation-for="Data.UnitId" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <h6 class="text-success fw-bold text-uppercase mb-3 small border-bottom pb-2">البيانات المالية والمدة</h6>
+                        <div class="row g-4 mb-4">
+                            <div class="col-md-6">
+                                <label asp-for="Data.StartDate" class="form-label fw-bold">تاريخ البداية</label>
+                                <input asp-for="Data.StartDate" type="date" class="form-control" />
+                                <span asp-validation-for="Data.StartDate" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Data.EndDate" class="form-label fw-bold">تاريخ النهاية</label>
+                                <input asp-for="Data.EndDate" type="date" class="form-control" />
+                                <span asp-validation-for="Data.EndDate" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label asp-for="Data.MonthlyRent" class="form-label fw-bold">الإيجار الشهري <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <input asp-for="Data.MonthlyRent" type="number" class="form-control" placeholder="0.00" />
+                                    <span class="input-group-text bg-light">ج.م</span>
+                                </div>
+                                <span asp-validation-for="Data.MonthlyRent" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label asp-for="Data.PaymentFrequency" class="form-label fw-bold">نظام الدفع</label>
+                                <select asp-for="Data.PaymentFrequency"
+                                        asp-items="Html.GetEnumSelectList<PaymentFrequency>()"
+                                        class="form-select">
+                                </select>
+                                <span asp-validation-for="Data.PaymentFrequency" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label asp-for="Data.SecurityDeposit" class="form-label fw-bold">مبلغ التأمين</label>
+                                <div class="input-group">
+                                    <input asp-for="Data.SecurityDeposit" type="number" class="form-control" placeholder="0.00" />
+                                    <span class="input-group-text bg-light">ج.م</span>
+                                </div>
+                                <div class="form-text text-muted small">يضاف كأول قسط (مسترد).</div>
+                            </div>
+
+                            <div class="col-12">
+                                <label asp-for="Data.Notes" class="form-label fw-bold">ملاحظات وشروط إضافية</label>
+                                <textarea asp-for="Data.Notes" class="form-control" rows="2"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                            <a asp-action="Index" class="btn btn-light px-4 border rounded-pill">إلغاء</a>
+                            <button type="submit" class="btn btn-dark px-5 fw-bold shadow-sm rounded-pill">
+                                <i class="fa-solid fa-file-signature me-2"></i> توقيع العقد
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<partial name="_ValidationScriptsPartial" />
+ }

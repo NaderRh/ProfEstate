@@ -1,0 +1,113 @@
+﻿@using DAL.Common.Enums
+@model  OwnerMaintenanceDetailsViewModel
+
+@{
+    ViewData["Title"] = "تفاصيل الطلب";
+    Layout = "_Layout";
+}
+
+<div class="container py-5 fade-in">
+    <a asp-action="Index" class="btn btn-outline-secondary mb-4 shadow-sm rounded-pill px-4">
+        <i class="fa-solid fa-arrow-right me-2"></i> العودة للقائمة
+    </a>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-white py-3 border-bottom">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0 fw-bold text-primary">@Model.Title</h4>
+                        <span class="badge bg-secondary">@Model.Status</span>
+                    </div>
+                </div>
+                <div class="card-body p-4">
+                    <div class="mb-4">
+                        <label class="text-muted small fw-bold text-uppercase mb-2">وصف المشكلة</label>
+                        <p class="lead fs-6 bg-light p-3 rounded">@Model.Description</p>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                    {
+                        <div>
+                            <label class="text-muted small fw-bold text-uppercase mb-2">الصورة المرفقة</label>
+                            <div class="text-center bg-light p-3 rounded border">
+                                <img src="@Model.ImageUrl" class="img-fluid rounded shadow-sm" style="max-height: 500px;" alt="صورة المشكلة" />
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-secondary border-0"><i class="fa-regular fa-image me-2"></i> لا توجد صورة مرفقة مع هذا الطلب.</div>
+                    }
+                </div>
+                <div class="card-footer bg-white text-muted small py-3">
+                    تاريخ الطلب: @Model.RequestDate.ToString("dd MMMM yyyy - hh:mm tt")
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-light fw-bold py-3">بيانات الوحدة والمستأجر</div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between py-3">
+                            <span class="text-muted">العقار</span>
+                            <span class="fw-bold text-dark">@Model.PropertyName</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between py-3">
+                            <span class="text-muted">رقم الوحدة</span>
+                            <span class="fw-bold text-dark">@Model.UnitNumber</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between py-3">
+                            <span class="text-muted">المستأجر</span>
+                            <span class="fw-bold text-primary">@Model.TenantName</span>
+                        </li>
+                        <li class="list-group-item py-3 text-center">
+                            <a href="tel:@Model.TenantPhone" class="btn btn-outline-success w-100 rounded-pill">
+                                <i class="fa-solid fa-phone me-2"></i> @Model.TenantPhone
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0 border-top border-4 border-primary">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">تحديث حالة الطلب</h5>
+                    <p class="text-muted small mb-4">قم بتغيير الحالة لإعلام المستأجر بآخر المستجدات.</p>
+                    <form asp-action="UpdateMaintenanceStatus" method="post">
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <div class="d-grid gap-2">
+                            @if (Model.Status == "Pending" || Model.Status == "Reopened")
+                            {
+                                <button type="submit" name="status" value="InProgress" class="btn btn-primary fw-bold py-2">
+                                    <i class="fa-solid fa-person-digging me-2"></i> بدء العمل (In Progress)
+                                </button>
+                            }
+                            else if (Model.Status == "InProgress")
+                            {
+                                <button type="submit" name="status" value="Resolved" class="btn btn-success fw-bold py-2">
+                                    <i class="fa-solid fa-paper-plane me-2"></i> تم الحل - إرسال للتأكيد
+                                </button>
+                                <small class="text-center text-muted fst-italic mt-2">سيتم إرسال إشعار للمستأجر ليؤكد الإغلاق.</small>
+                            }
+                            else if (Model.Status == "Resolved")
+                            {
+                                <div class="alert alert-info text-center border-0 mb-0">
+                                    <i class="fa-solid fa-clock me-2"></i> بانتظار رد المستأجر
+                                </div>
+                            }
+                            else if (Model.Status == "Completed")
+                            {
+                                <div class="alert alert-success text-center border-0 mb-0">
+                                    <i class="fa-solid fa-check-double me-2"></i> تم إغلاق الطلب بنجاح
+                                </div>
+                            }
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,67 @@
+﻿@model OwnerToCreateDTO
+@{
+    ViewData["Title"] = "إضافة مالك";
+    Layout = "_Layout";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow border-0 rounded-4">
+                <div class="card-header bg-primary text-white py-3 rounded-top-4">
+                    <h5 class="mb-0 fw-bold"><i class="fa-solid fa-user-plus me-2"></i> تسجيل مالك جديد</h5>
+                </div>
+                <div class="card-body p-5">
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-4"></div>
+
+                        <h6 class="text-muted text-uppercase small fw-bold mb-3">البيانات الشخصية</h6>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">الاسم الكامل <span class="text-danger">*</span></label>
+                                <input asp-for="FullName" class="form-control bg-light" placeholder="الاسم رباعي" />
+                                <span asp-validation-for="FullName" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">الرقم القومي <span class="text-danger">*</span></label>
+                                <input asp-for="NationalId" class="form-control bg-light" placeholder="14 رقم" />
+                                <span asp-validation-for="NationalId" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">رقم الهاتف <span class="text-danger">*</span></label>
+                                <input asp-for="PhoneNumber" class="form-control bg-light" />
+                                <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <hr class="text-muted opacity-25 my-4">
+
+                        <h6 class="text-primary text-uppercase small fw-bold mb-3">بيانات الدخول للنظام (إنشاء حساب)</h6>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">البريد الإلكتروني <span class="text-danger">*</span></label>
+                                <input asp-for="Email" type="email" class="form-control" placeholder="name@example.com" />
+                                <span asp-validation-for="Email" class="text-danger small"></span>
+                                <small class="text-muted" style="font-size: 0.7rem;">سيتم إرسال بيانات الدخول لهذا البريد.</small>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">كلمة المرور المؤقتة <span class="text-danger">*</span></label>
+                                <input asp-for="Password" type="password" class="form-control" placeholder="**" />
+                                <span asp-validation-for="Password" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2 mt-5">
+                            <a asp-action="Index" class="btn btn-light px-4 border">إلغاء</a>
+                            <button type="submit" class="btn btn-primary px-5 fw-bold">حفظ وإرسال الدعوة</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

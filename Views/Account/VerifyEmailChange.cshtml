@@ -1,0 +1,43 @@
+﻿@model ChangeEmailConfirmDTO
+@{
+    ViewData["Title"] = "تأكيد البريد";
+    Layout = "_Layout";
+}
+
+<div class="container py-5 d-flex justify-content-center align-items-center" style="min-height: 60vh;">
+    <div class="card border-0 shadow-lg rounded-4 col-md-6 col-lg-5 p-4 animateanimated animatefadeInUp">
+        <div class="text-center mb-4">
+            <div class="bg-warning bg-opacity-10 text-warning d-inline-flex p-3 rounded-circle mb-3">
+                <i class="fa-solid fa-shield-halved fa-2x"></i>
+            </div>
+            <h4 class="fw-bold">التحقق الأمني</h4>
+            <p class="text-muted">
+                تم إرسال رمز التحقق (OTP) إلى بريدك الإلكتروني <strong>الحالي</strong>.<br />
+                يرجى إدخاله لتأكيد تغيير البريد إلى: <span class="text-primary fw-bold">@Model.NewEmail</span>
+            </p>
+        </div>
+
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="alert alert-danger small text-center mb-3">
+                <i class="fa-solid fa-circle-xmark me-1"></i> الرمز غير صحيح، حاول مرة أخرى.
+            </div>
+        }
+
+        <form asp-action="ConfirmEmailChange" method="post">
+            <input type="hidden" asp-for="NewEmail" />
+
+            <div class="mb-4">
+                <input asp-for="OtpCode" class="form-control form-control-lg text-center letter-spacing-3 fw-bold fs-3 border-2" placeholder="------" maxlength="6" required autocomplete="off" autofocus />
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 py-3 fw-bold rounded-3 shadow-sm hover-scale">
+                تأكيد التغيير <i class="fa-solid fa-check-circle ms-2"></i>
+            </button>
+
+            <div class="text-center mt-4">
+                <a asp-action="Settings" class="text-muted text-decoration-none small hover-underline">إلغاء والعودة</a>
+            </div>
+        </form>
+    </div>
+</div>

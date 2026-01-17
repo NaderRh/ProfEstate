@@ -1,0 +1,170 @@
+﻿@model LandingStateVM
+@{
+    ViewData["Title"] = "الرئيسية";
+     
+    Layout = "~/Views/Shared/_PublicLayout.cshtml";
+}
+
+<style>
+    .hero-section {
+        /* خلفية بسيطة واحترافية */
+        background: linear-gradient(rgba(33, 37, 41, 0.7), rgba(33, 37, 41, 0.7)), url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+        background-size: cover;
+        background-position: center;
+        height: 85vh;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .feature-icon {
+        width: 60px;
+        height: 60px;
+        background-color: #f8f9fa;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+        color: #c5a059; /* اللون الذهبي */
+    }
+</style>
+
+<header class="hero-section">
+    <div class="container">
+        <h1 class="display-3 fw-bold mb-4">نظام ProEstate لإدارة الأملاك</h1>
+        <p class="lead mb-5 fs-4">الحل المتكامل لإدارة العقارات، الوحدات، والمستأجرين في مكان واحد.</p>
+
+        @if (!User.Identity.IsAuthenticated)
+        {
+            <a asp-controller="Account" asp-action="Register" class="btn btn-warning btn-lg px-5 fw-bold me-3">ابدأ الآن مجاناً</a>
+            <a asp-controller="Account" asp-action="Login" class="btn btn-outline-light btn-lg px-5">تسجيل الدخول</a>
+        }
+    </div>
+</header>
+
+<section id="features" class="py-5 bg-white">
+    <div class="container py-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">مميزات النظام</h2>
+            <p class="text-muted">كل ما تحتاجه لإدارة عقاراتك باحترافية</p>
+        </div>
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="d-flex flex-column align-items-center">
+                    <div class="feature-icon shadow-sm"><i class="fa-solid fa-file-contract fa-2x"></i></div>
+                    <h4>إدارة العقود</h4>
+                    <p class="text-muted">إنشاء وتجديد عقود الإيجار إلكترونياً مع تنبيهات ذكية بقرب الانتهاء.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="d-flex flex-column align-items-center">
+                    <div class="feature-icon shadow-sm"><i class="fa-solid fa-building-user fa-2x"></i></div>
+                    <h4>إدارة الوحدات</h4>
+                    <p class="text-muted">متابعة حالة الوحدات (شاغرة/مؤجرة) وتسكين المستأجرين بسهولة.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="d-flex flex-column align-items-center">
+                    <div class="feature-icon shadow-sm"><i class="fa-solid fa-chart-line fa-2x"></i></div>
+                    <h4>تقارير مالية</h4>
+                    <p class="text-muted">لوحات تحكم دقيقة تعرض الإيرادات، المدفوعات، والديون المستحقة.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="stats" class="py-5 bg-light">
+    <div class="container py-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">أرقامنا تتحدث</h2>
+            <p class="text-muted">إحصائيات حقيقية من قاعدة بيانات النظام</p>
+        </div>
+        <div class="row g-4 text-center">
+            <div class="col-md-3 col-6">
+                <h2 class="display-4 fw-bold text-primary">@Model.TotalUsers</h2>
+                <p class="fw-bold text-muted">مستخدم نشط</p>
+            </div>
+            <div class="col-md-3 col-6">
+                <h2 class="display-4 fw-bold text-success">@Model.TotalUnits</h2>
+                <p class="fw-bold text-muted">وحدة عقارية</p>
+            </div>
+            <div class="col-md-3 col-6">
+                <h2 class="display-4 fw-bold text-warning">@Model.ActiveContracts</h2>
+                <p class="fw-bold text-muted">عقد ساري</p>
+            </div>
+            <div class="col-md-3 col-6">
+                <h2 class="display-4 fw-bold text-dark">@Model.CitiesCovered</h2>
+                <p class="fw-bold text-muted">مدينة مغطاة</p>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="contact" class="py-5 bg-dark text-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h2 class="fw-bold mb-3 text-warning">هل لديك استفسار؟</h2>
+                <p class="lead mb-4 opacity-75">فريق دعم ProEstate جاهز لمساعدتك. تواصل معنا مباشرة عبر القنوات التالية:</p>
+
+                <ul class="list-unstyled fs-5">
+                    <li class="mb-4 d-flex align-items-center">
+                        <div class="bg-warning text-dark rounded-circle p-3 me-3">
+                            <i class="fa-solid fa-phone fa-lg"></i>
+                        </div>
+                        <div>
+                            <span class="d-block small text-muted">اتصل بنا</span>
+                            <span class="fw-bold">01033927215</span>
+                        </div>
+                    </li>
+                    <li class="mb-4 d-flex align-items-center">
+                        <div class="bg-warning text-dark rounded-circle p-3 me-3">
+                            <i class="fa-solid fa-envelope fa-lg"></i>
+                        </div>
+                        <div>
+                            <span class="d-block small text-muted">البريد الإلكتروني</span>
+                            <span class="fw-bold">naderrahoumah@gmail.com</span>
+                        </div>
+                    </li>
+                    <li class="mb-3 d-flex align-items-center">
+                        <div class="bg-warning text-dark rounded-circle p-3 me-3">
+                            <i class="fa-solid fa-location-dot fa-lg"></i>
+                        </div>
+                        <div>
+                            <span class="d-block small text-muted">المقر الرئيسي</span>
+                            <span class="fw-bold">مصر</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card bg-white text-dark shadow-lg border-0">
+                    <div class="card-body p-4">
+                        <h4 class="fw-bold mb-3">أرسل رسالة فورية</h4>
+                        <form>
+                            <div class="mb-3">
+                                <label class="form-label">الاسم</label>
+                                <input type="text" class="form-control bg-light" placeholder="اسمك الكريم">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">البريد الإلكتروني</label>
+                                <input type="email" class="form-control bg-light" placeholder="email@example.com">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">الرسالة</label>
+                                <textarea class="form-control bg-light" rows="4" placeholder="كيف يمكننا مساعدتك؟"></textarea>
+                            </div>
+                            <button type="button" class="btn btn-dark w-100 fw-bold py-2">
+                                <i class="fa-solid fa-paper-plane me-2"></i> إرسال الآن
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

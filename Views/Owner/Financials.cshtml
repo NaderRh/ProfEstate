@@ -1,0 +1,82 @@
+﻿@model IEnumerable<FinancialTransactionViewModel>
+
+@{
+    ViewData["Title"] = "المعاملات المالية";
+    Layout = "_Layout";
+}
+
+<div class="container-fluid p-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold text-dark mb-1">المعاملات المالية</h3>
+            <p class="text-muted">سجل كامل لجميع المدفوعات المستلمة.</p>
+        </div>
+        <a asp-action="DownloadReport" class="btn btn-outline-success">
+            <i class="fa-solid fa-file-excel me-2"></i> تصدير Excel
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="py-3 ps-4">#</th>
+                            <th class="py-3">التاريخ</th>
+                            <th class="py-3">الوحدة</th>
+                            <th class="py-3">المستأجر</th>
+                            <th class="py-3">طريقة الدفع</th>
+                            <th class="py-3">المبلغ</th>
+                            <th class="py-3">ملاحظات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="ps-4 fw-bold text-muted">@item.Id</td>
+                                    <td>
+                                        <div class="d-flex flex-column">
+                                            <span class="fw-bold">@item.Date.ToString("yyyy-MM-dd")</span>
+                                            <small class="text-muted">@item.Date.ToString("hh:mm tt")</small>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge bg-primary bg-opacity-10 text-primary">@item.UnitNumber</span></td>
+                                    <td class="fw-bold">@item.TenantName</td>
+                                    <td>
+                                        @if (item.PaymentMethod == "Cash")
+                                        {
+                                            <span class="badge bg-success rounded-pill"><i class="fa-solid fa-money-bill-wave me-1"></i> نقداً</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-info rounded-pill"><i class="fa-solid fa-building-columns me-1"></i> بنك</span>
+                                            @if (item.ReferenceNumber != "-")
+                                            {
+                                                <small class="d-block text-muted mt-1" style="font-size: 10px;">Ref: @item.ReferenceNumber</small>
+                                            }
+                                        }
+                                    </td>
+                                    <td class="fw-bold text-success">@item.Amount.ToString("N0") ج.م</td>
+                                    <td class="text-muted small">@item.Notes</td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="7" class="text-center py-5 text-muted">
+                                    <i class="fa-solid fa-receipt fa-3x mb-3 opacity-25"></i>
+                                    <p>لا توجد معاملات مالية مسجلة حتى الآن.</p>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

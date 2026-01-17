@@ -1,0 +1,161 @@
+﻿@model UnitsViewModel
+
+@{
+    ViewData["Title"] = $"تفاصيل الوحدة {Model.UnitNumber}";
+    
+    bool isAdmin = User.IsInRole("Admin");
+    bool isTenant = User.IsInRole("Tenant");
+}
+
+<div class="container-fluid fade-in p-4">
+    
+    <div class="mb-4">
+        <a asp-action="@(isTenant ? "MyHome" : "Index")" asp-controller="@(isTenant ? "Tenant" : "Units")" asp-route-propertyId="@Model.PropertyId" class="btn btn-outline-secondary rounded-pill px-3">
+            <i class="fa-solid fa-arrow-right me-2"></i> عودة
+        </a>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-5 mb-4">
+            <div class="card border-0 shadow-sm rounded-3 h-100">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h4 class="fw-bold mb-0 text-primary">وحدة رقم: @Model.UnitNumber</h4>
+                        
+                        @if (Model.Status == "Occupied")
+                        {
+                            <span class="badge bg-success bg-opacity-10 text-success border border-success px-3 py-2">مؤجرة</span>
+                        }
+                        else if (Model.Status == "Maintenance")
+                        {
+                            <span class="badge bg-danger bg-opacity-10 text-danger border border-danger px-3 py-2">صيانة</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-primary bg-opacity-10 text-primary border border-primary px-3 py-2">شاغرة</span>
+                        }
+                    </div>
+                    <p class="text-muted small"><i class="fa-solid fa-building me-1"></i> @Model.PropertyName - الدور @Model.Floor</p>
+                </div>
+                
+                <div class="card-body px-4">
+                    <div class="p-3 bg-light rounded-3 mb-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-muted">الإيجار الشهري</span>
+                            <span class="fw-bold fs-5 text-dark">@Model.RentPrice.ToString("N0") <small class="text-muted fs-6">ج.م</small></span>
+                        </div>
+                    </div>
+
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between py-3 border-0 border-bottom">
+                            <span class="text-muted"><i class="fa-solid fa-bed me-2"></i> عدد الغرف</span>
+                            <span class="fw-bold">@Model.Rooms</span>
+                        </li>
+                    </ul>
+
+                    @if (isAdmin)
+                    {
+                        <div class="mt-4 d-grid gap-2">
+                            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-warning">
+                                <i class="fa-solid fa-pen me-2"></i> تعديل البيانات
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7 mb-4">
+            <div class="card border-0 shadow-sm rounded-3 h-100">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <h5 class="fw-bold mb-0">
+                        <i class="fa-solid fa-file-contract me-2 text-primary"></i> بيانات العقد والسكن
+                    </h5>
+                </div>
+                <div class="card-body px-4">
+                    
+                    @if (!string.IsNullOrEmpty(Model.TenantName))
+                    {
+                        <div class="alert alert-success bg-opacity-10 border-success mb-4">
+                            <div class="d-flex align-items-center">
+                                <div class="avatar bg-success text-white rounded-circle p-3 me-3">
+                                    <i class="fa-solid fa-user-check fa-lg"></i>
+                                </div>
+                                <div>
+                                    <small class="text-uppercase text-muted fw-bold">المستأجر الحالي</small>
+                                    @if (!isTenant)
+                                    {
+                                        <h4 class="fw-bold mb-0">@Model.TenantName</h4>
+                                        <div class="mt-1 text-muted small">
+                                            <i class="fa-solid fa-phone me-1"></i> @(Model.TenantPhone ?? "غير مسجل")
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <h4 class="fw-bold mb-0">مرحباً بك في منزلك! 🏠</h4>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="p-3 border rounded bg-white h-100">
+                                    <small class="text-muted d-block mb-1">بداية العقد</small>
+                                    <span class="fw-bold text-dark">
+                                        <i class="fa-regular fa-calendar-check me-2 text-success"></i> @(Model.ContractStartDate?.ToString("yyyy-MM-dd"))
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3 border rounded bg-white h-100">
+                                    <small class="text-muted d-block mb-1">نهاية العقد</small>
+                                    <span class="fw-bold text-dark">
+                                        <i class="fa-regular fa-calendar-xmark me-2 text-danger"></i> @(Model.ContractEndDate?.ToString("yyyy-MM-dd"))
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <div class="d-flex justify-content-between small mb-1">
+                                <span class="fw-bold text-muted">المدة المتبقية</span>
+                                <span class="fw-bold text-warning">باقي @Model.DaysRemaining يوم</span>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar bg-warning" role="progressbar" style="width: @Model.ContractProgress%"></div>
+                            </div>
+                        </div>
+
+                        @if(isAdmin)
+                        {
+                            <hr class="my-4">
+                            <div class="text-end">
+                                <a asp-controller="Contracts" asp-action="DetailsByUnit" asp-route-unitId="@Model.Id" class="btn btn-primary px-4">
+                                    <i class="fa-solid fa-file-contract me-2"></i> إدارة العقد
+                                </a>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="text-center py-5 d-flex flex-column align-items-center justify-content-center h-100">
+                            <div class="bg-light rounded-circle p-4 mb-3 text-muted">
+                                <i class="fa-solid fa-key fa-3x opacity-50"></i>
+                            </div>
+                            <h5 class="text-muted fw-bold">الوحدة غير مؤجرة حالياً</h5>
+
+                            @if (isAdmin)
+                            {
+                                <p class="text-muted small mb-4">جاهزة لاستقبال ساكن جديد.</p>
+                                <a asp-controller="Contracts" asp-action="Create" asp-route-unitId="@Model.Id" class="btn btn-success rounded-pill px-4 shadow-sm">
+                                    <i class="fa-solid fa-file-signature me-2"></i> إنشاء عقد جديد
+                                </a>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
